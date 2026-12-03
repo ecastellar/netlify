@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PsicoWiki — Cuaderno Académico</title>
+<meta name="description" content="Wiki personal de apuntes, fichas y exposiciones de Psicología." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232B5B84'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='white' font-family='serif'%3E%CE%A8%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg-outer:#F6F5F0; --bg-sidebar:#ECEAE2; --bg-sheet:#FCFBF8; --bg-soft:#F1EFE8;
+  --ink:#1B201E; --ink-body:#242A27; --muted:#5A625E;
+  --link:#2B5B84; --link-bg:rgba(43,91,132,.09); --accent:#B85D3B; --accent-bg:rgba(184,93,59,.10);
+  --border:#D4D1C7; --mark:#F7E08A; --shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.05);
+  --serif:'Newsreader',Georgia,serif; --sans:'Plus Jakarta Sans',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+:root[data-theme="dark"]{
+  --bg-outer:#151816; --bg-sidebar:#1B1F1D; --bg-sheet:#1F2321; --bg-soft:#262B28;
+  --ink:#ECEBE5; --ink-body:#D8D8D1; --muted:#9AA39E;
+  --link:#7FB2E0; --link-bg:rgba(127,178,224,.13); --accent:#E4906D; --accent-bg:rgba(228,144,109,.14);
+  --border:#343A37; --mark:#6B5A12; --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.3);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg-outer);color:var(--ink);font-family:var(--sans);line-height:1.72;-webkit-font-smoothing:antialiased;transition:background .25s,color .25s}
+button{font-family:inherit;color:inherit}
+a{color:var(--link)}
+mark{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px;border-radius:4px}
+
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:300;transition:width .1s}
+
+/* Topbar */
+.topbar{background:var(--bg-sidebar);border-bottom:1px solid var(--border);padding:.7rem 1.5rem;display:flex;align-items:center;gap:1rem;position:sticky;top:0;z-index:200}
+.brand{display:flex;align-items:center;gap:.75rem;cursor:pointer;background:none;border:none;text-align:left}
+.logo{width:36px;height:36px;border:1px solid var(--ink);background:var(--bg-sheet);border-radius:7px;display:grid;place-items:center;font-family:var(--serif);font-size:1.3rem;font-weight:600;flex-shrink:0}
+.brand-text strong{font-family:var(--serif);font-size:1.15rem;display:block;line-height:1.1}
+.brand-text span{font-family:var(--mono);font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.search{position:relative;flex:1;max-width:420px;margin-left:auto}
+.search input{width:100%;padding:.5rem 2.6rem .5rem .9rem;border:1px solid var(--border);border-radius:7px;background:var(--bg-sheet);font:inherit;font-size:.87rem;color:var(--ink);outline:none;transition:border-color .2s}
+.search input:focus{border-color:var(--link)}
+.search kbd{position:absolute;right:.6rem;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:.68rem;color:var(--muted);border:1px solid var(--border);border-radius:4px;padding:0 .35rem;pointer-events:none}
+.icon-btn{background:var(--bg-sheet);border:1px solid var(--border);border-radius:7px;height:36px;min-width:36px;padding:0 .7rem;cursor:pointer;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center;gap:.4rem;transition:background .15s,border-color .15s}
+.icon-btn:hover{border-color:var(--link);color:var(--link)}
+.btn-primary{background:var(--link);color:#fff;border-color:var(--link);font-weight:600}
+.btn-primary:hover{color:#fff;filter:brightness(1.1)}
+#menu-btn{display:none}
+
+/* Shell */
+.shell{max-width:1480px;margin:0 auto;display:grid;grid-template-columns:290px minmax(0,1fr) 230px;min-height:calc(100vh - 60px)}
+.nav{background:var(--bg-sidebar);border-right:1px solid var(--border);padding:1.5rem 1.1rem;position:sticky;top:60px;height:calc(100vh - 60px);overflow-y:auto}
+.student{padding-bottom:1.1rem;margin-bottom:1.2rem;border-bottom:1px solid var(--border)}
+.badge{display:inline-block;font-family:var(--mono);font-size:.67rem;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.2rem}
+.student h2{font-family:var(--serif);font-size:1.3rem;font-weight:600;line-height:1.2}
+.student p{font-size:.8rem;color:var(--muted);margin-top:.3rem}
+.nav-home{width:100%;text-align:left;background:none;border:none;padding:.45rem .6rem;border-radius:6px;cursor:pointer;font-size:.88rem;font-weight:600;margin-bottom:.8rem}
+.nav-home:hover,.nav-home.active{background:var(--link-bg);color:var(--link)}
+details.group{margin-bottom:.9rem}
+details.group summary{list-style:none;cursor:pointer;font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);padding:.2rem .5rem;display:flex;justify-content:space-between;gap:.5rem;border-radius:5px}
+details.group summary::-webkit-details-marker{display:none}
+details.group summary:hover{color:var(--link)}
+details.group summary .chev{transition:transform .2s}
+details.group[open] summary .chev{transform:rotate(90deg)}
+.page-btn{width:100%;text-align:left;background:transparent;border:none;padding:.42rem .6rem;border-radius:5px;font-size:.86rem;cursor:pointer;display:flex;gap:.45rem;line-height:1.35;transition:background .15s,color .15s}
+.page-btn::before{content:"▪";color:var(--muted);opacity:.7}
+.page-btn:hover{background:var(--link-bg);color:var(--link)}
+.page-btn.active{background:var(--link-bg);color:var(--link);font-weight:600}
+.nav-foot{margin-top:1.4rem;padding-top:1rem;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:.4rem}
+.nav-foot .icon-btn{justify-content:flex-start;height:32px;font-size:.78rem}
+
+/* Sheet */
+.sheet{background:var(--bg-sheet);border-right:1px solid var(--border);padding:2.3rem 3.2rem 5rem;min-width:0;transition:background .25s}
+.crumbs{font-family:var(--mono);font-size:.74rem;color:var(--muted);margin-bottom:1.1rem;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.crumbs button{background:none;border:none;font:inherit;color:var(--link);cursor:pointer}
+.crumbs button:hover{text-decoration:underline}
+.article-head{border-bottom:1px solid var(--border);padding-bottom:1.1rem;margin-bottom:1.8rem}
+.article-head h1{font-family:var(--serif);font-size:2.4rem;line-height:1.16;font-weight:600;letter-spacing:-.015em;margin-bottom:.55rem}
+.meta-line{display:flex;flex-wrap:wrap;gap:.5rem 1.1rem;font-size:.8rem;color:var(--muted);font-family:var(--mono)}
+.sub-note{font-size:.84rem;color:var(--muted);font-style:italic;margin-top:.5rem}
+
+.infobox{float:right;width:270px;margin:0 0 1.5rem 2rem;background:var(--bg-outer);border:1px solid var(--border);border-radius:8px;padding:1rem;font-size:.84rem;box-shadow:var(--shadow)}
+.infobox-h{background:var(--bg-sidebar);border-bottom:1px solid var(--border);margin:-1rem -1rem .8rem;padding:.6rem 1rem;font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;text-align:center;border-radius:8px 8px 0 0}
+.ib-row{display:flex;flex-direction:column;padding:.42rem 0;border-bottom:1px solid var(--border)}
+.ib-row:last-child{border-bottom:none}
+.ib-label{font-family:var(--mono);font-size:.68rem;color:var(--muted);text-transform:uppercase}
+.ib-value{font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.3rem}
+.tag{background:var(--link-bg);color:var(--link);font-family:var(--mono);font-size:.7rem;padding:.15rem .5rem;border-radius:4px;border:none;cursor:pointer}
+.tag:hover{filter:brightness(.92);text-decoration:underline}
+
+.summary{background:var(--accent-bg);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:.8rem 1.1rem;margin-bottom:1.5rem;font-size:.95rem;color:var(--ink-body)}
+.summary b{font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);display:block;margin-bottom:.2rem}
+
+.toc{display:inline-block;min-width:240px;max-width:100%;background:var(--bg-outer);border:1px solid var(--border);border-radius:8px;padding:.85rem 1.2rem;margin-bottom:1.6rem}
+.toc-title{font-family:var(--mono);font-size:.73rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.45rem}
+.toc ol{list-style:none;counter-reset:t}
+.toc li{counter-increment:t;font-size:.86rem;margin-bottom:.2rem}
+.toc li.sub{padding-left:1rem;font-size:.82rem}
+.toc li::before{content:counter(t) ". ";font-family:var(--mono);font-size:.76rem;color:var(--muted)}
+.toc a{text-decoration:none}
+.toc a:hover{text-decoration:underline}
+
+.body h2{font-family:var(--serif);font-size:1.6rem;font-weight:600;border-bottom:1px solid var(--border);padding-bottom:.3rem;margin:2rem 0 1rem;clear:left}
+.body h3{font-family:var(--serif);font-size:1.25rem;font-weight:600;margin:1.5rem 0 .6rem}
+.body p{margin-bottom:1.1rem;font-size:1.02rem;color:var(--ink-body)}
+.body ul,.body ol{margin:0 0 1.1rem 1.4rem;color:var(--ink-body)}
+.body li{margin-bottom:.3rem}
+.body blockquote{border-left:3px solid var(--link);background:var(--link-bg);padding:.7rem 1.1rem;margin:0 0 1.1rem;border-radius:0 8px 8px 0;font-family:var(--serif);font-style:italic;font-size:1.08rem}
+.body code{font-family:var(--mono);font-size:.86em;background:var(--bg-soft);padding:.1rem .35rem;border-radius:4px}
+.body .hl{display:none}
+
+.media{clear:both;margin:2rem 0;background:var(--bg-outer);border:1px solid var(--border);border-radius:8px;padding:.8rem}
+.media img{width:100%;max-height:460px;object-fit:cover;display:block;border-radius:5px}
+.video{position:relative;width:100%;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:5px;background:#111}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.caption{margin-top:.6rem;font-size:.8rem;color:var(--muted);display:flex;justify-content:space-between;gap:1rem}
+
+.refs{clear:both;margin-top:2.2rem;padding-top:1.2rem;border-top:1px solid var(--border)}
+.refs h3,.seealso h3,.pager-title{font-family:var(--serif);font-size:1.2rem;margin-bottom:.6rem}
+.refs ul{list-style:none}
+.refs li{font-size:.88rem;color:var(--ink-body);padding-left:1.5rem;text-indent:-1.5rem;margin-bottom:.45rem}
+.pager{clear:both;display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:2rem}
+.pager button{background:var(--bg-outer);border:1px solid var(--border);border-radius:8px;padding:.7rem 1rem;text-align:left;cursor:pointer;transition:border-color .15s,transform .15s}
+.pager button:hover{border-color:var(--link);transform:translateY(-1px)}
+.pager small{display:block;font-family:var(--mono);font-size:.68rem;color:var(--muted);text-transform:uppercase}
+.pager .next{text-align:right}
+.seealso{clear:both;margin-top:2rem;padding-top:1.3rem;border-top:1px solid var(--border)}
+.pills{display:flex;flex-wrap:wrap;gap:.55rem}
+.pill{background:var(--bg-outer);border:1px solid var(--border);color:var(--link);padding:.38rem .8rem;border-radius:6px;font-size:.84rem;cursor:pointer;transition:all .15s}
+.pill:hover{background:var(--link-bg);border-color:var(--link)}
+.pill small{color:var(--muted)}
+.actions{clear:both;display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.8rem}
+
+/* Aside */
+.aside{padding:2rem 1.1rem;font-size:.82rem}
+.aside-box{position:sticky;top:5rem}
+.aside-title{font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:.7rem}
+.aside-links{list-style:none;border-left:2px solid var(--border);margin-bottom:1.5rem}
+.aside-links li a{display:block;padding:.2rem .8rem;margin-left:-2px;border-left:2px solid transparent;color:var(--muted);text-decoration:none;transition:color .15s}
+.aside-links li a:hover{color:var(--link)}
+.aside-links li a.on{color:var(--link);border-left-color:var(--link);font-weight:600}
+.aside-links li.sub a{padding-left:1.4rem;font-size:.78rem}
+
+/* Home */
+.hero{padding:1.8rem 0 1.4rem;border-bottom:1px solid var(--border);margin-bottom:1.8rem}
+.hero h1{font-family:var(--serif);font-size:2.7rem;line-height:1.1;font-weight:600;letter-spacing:-.02em;margin-bottom:.5rem}
+.hero p{color:var(--muted);max-width:60ch}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin:1.5rem 0}
+.stat{background:var(--bg-outer);border:1px solid var(--border);border-radius:8px;padding:.9rem 1rem}
+.stat b{font-family:var(--serif);font-size:1.9rem;display:block;line-height:1.1}
+.stat span{font-family:var(--mono);font-size:.68rem;text-transform:uppercase;color:var(--muted);letter-spacing:.05em}
+.home-h{font-family:var(--serif);font-size:1.4rem;margin:2rem 0 .8rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem}
+.card{background:var(--bg-outer);border:1px solid var(--border);border-radius:8px;padding:1rem 1.1rem;text-align:left;cursor:pointer;transition:border-color .15s,transform .15s,box-shadow .15s;display:flex;flex-direction:column;gap:.35rem}
+.card:hover{border-color:var(--link);transform:translateY(-2px);box-shadow:var(--shadow)}
+.card .k{font-family:var(--mono);font-size:.68rem;color:var(--accent);text-transform:uppercase;letter-spacing:.05em}
+.card .t{font-family:var(--serif);font-size:1.12rem;font-weight:600;line-height:1.25}
+.card .d{font-size:.8rem;color:var(--muted)}
+.cloud{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
+.empty{color:var(--muted);padding:1.5rem 0}
+
+/* Search results */
+.result{display:block;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid var(--border);padding:1rem .2rem;cursor:pointer}
+.result:hover .rt{color:var(--link)}
+.result .rt{font-family:var(--serif);font-size:1.2rem;font-weight:600}
+.result .rm{font-family:var(--mono);font-size:.7rem;color:var(--muted);text-transform:uppercase}
+.result .rs{font-size:.88rem;color:var(--ink-body);margin-top:.25rem}
+
+/* Dialog */
+dialog{border:1px solid var(--border);border-radius:12px;background:var(--bg-sheet);color:var(--ink);padding:0;width:min(680px,94vw);max-height:92vh;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(10,12,11,.55);backdrop-filter:blur(2px)}
+dialog form{padding:1.5rem;display:grid;gap:.85rem;max-height:92vh;overflow-y:auto}
+dialog h3{font-family:var(--serif);font-size:1.5rem}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+label{font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);display:grid;gap:.3rem}
+label input,label textarea,label select{font:inherit;font-size:.9rem;text-transform:none;letter-spacing:0;color:var(--ink);background:var(--bg-outer);border:1px solid var(--border);border-radius:6px;padding:.5rem .65rem;outline:none}
+label input:focus,label textarea:focus{border-color:var(--link)}
+label textarea{min-height:190px;resize:vertical;font-family:var(--mono);font-size:.82rem;line-height:1.55}
+.hint{font-size:.76rem;color:var(--muted);text-transform:none;letter-spacing:0;font-family:var(--sans)}
+.dlg-actions{display:flex;justify-content:flex-end;gap:.6rem}
+
+#toast{position:fixed;bottom:1.4rem;left:50%;transform:translate(-50%,20px);background:var(--ink);color:var(--bg-sheet);padding:.55rem 1.1rem;border-radius:8px;font-size:.85rem;opacity:0;pointer-events:none;transition:all .25s;z-index:500}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#scrim{display:none}
+
+@media (max-width:1180px){.shell{grid-template-columns:270px minmax(0,1fr)}.aside{display:none}}
+@media (max-width:860px){
+  .topbar{padding:.6rem .9rem}.brand-text span,.search kbd,.btn-label{display:none}
+  #menu-btn{display:inline-flex}
+  .shell{grid-template-columns:1fr}
+  .nav{position:fixed;top:0;left:0;bottom:0;height:100%;width:300px;max-width:86vw;z-index:260;transform:translateX(-100%);transition:transform .25s;padding-top:1.2rem}
+  body.nav-open .nav{transform:none;box-shadow:var(--shadow)}
+  body.nav-open #scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:250}
+  .sheet{padding:1.6rem 1.15rem 4rem;border-right:none}
+  .article-head h1,.hero h1{font-size:1.9rem}
+  .infobox{float:none;width:100%;margin:0 0 1.4rem}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .row2,.pager{grid-template-columns:1fr}
+}
+@media print{
+  .topbar,.nav,.aside,.actions,.pager,.seealso,#progress,#scrim{display:none!important}
+  .shell{display:block}.sheet{border:none;padding:0;background:#fff}body{background:#fff;color:#000}
+  .video{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<header class="topbar">
+  <button class="icon-btn" id="menu-btn" aria-label="Abrir menú">☰</button>
+  <button class="brand" id="brand" aria-label="Ir al inicio">
+    <div class="logo">Ψ</div>
+    <div class="brand-text"><strong>PsicoWiki · Cuaderno Académico</strong><span id="brand-sub"></span></div>
+  </button>
+  <div class="search">
+    <input type="search" id="q" placeholder="Buscar tema, materia o palabra clave…" autocomplete="off" aria-label="Buscar" />
+    <kbd>/</kbd>
+  </div>
+  <button class="icon-btn btn-primary" id="new-btn" title="Crear una página nueva">＋ <span class="btn-label">Nueva página</span></button>
+  <button class="icon-btn" id="theme-btn" title="Cambiar tema claro/oscuro" aria-label="Cambiar tema">🌙</button>
+</header>
+
+<div class="shell">
+  <aside class="nav" id="nav">
+    <div class="student">
+      <span class="badge" id="badge"></span>
+      <h2 id="student-name"></h2>
+      <p>Archivo estructurado de ensayos, fichas teóricas y exposiciones en video.</p>
+    </div>
+    <button class="nav-home" id="nav-home">🏠 Inicio</button>
+    <div id="tree"></div>
+    <div class="nav-foot">
+      <button class="icon-btn" id="export-btn">⬇ Exportar mis páginas</button>
+      <button class="icon-btn" id="import-btn">⬆ Importar páginas</button>
+      <input type="file" id="import-file" accept="application/json" hidden />
+    </div>
+  </aside>
+
+  <main class="sheet" id="main" tabindex="-1"></main>
+
+  <aside class="aside"><div class="aside-box">
+    <div class="aside-title">En esta página</div>
+    <ul class="aside-links" id="side-toc"></ul>
+  </div></aside>
+</div>
+<div id="scrim"></div>
+
+<dialog id="dlg">
+  <form method="dialog" id="form">
+    <h3 id="dlg-title">Nueva página</h3>
+    <label>Título *<input name="titulo" required maxlength="160" /></label>
+    <div class="row2">
+      <label>Materia *<input name="materia" list="materias" required /><datalist id="materias"></datalist></label>
+      <label>Código<input name="codigoMateria" placeholder="PSI-310" /></label>
+    </div>
+    <div class="row2">
+      <label>Fecha *<input type="date" name="fecha" required /></label>
+      <label>Tipo de entrega<input name="tipoEntrega" placeholder="Ensayo, Ficha de lectura…" /></label>
+    </div>
+    <label>Palabras clave <span class="hint">separadas por coma</span><input name="palabrasClave" placeholder="Apego, Bowlby, Desarrollo" /></label>
+    <label>Contenido
+      <textarea name="texto" required placeholder="## Subtítulo&#10;Párrafo de texto…&#10;&#10;- viñeta&#10;&#10;> cita textual"></textarea>
+      <span class="hint">Formato: <code>## Título</code>, <code>### Subtítulo</code>, <code>- listas</code>, <code>1. numeradas</code>, <code>&gt; citas</code>, <code>**negrita**</code>, <code>*cursiva*</code>, <code>[texto](https://enlace)</code>.</span>
+    </label>
+    <label>Resumen corto <span class="hint">(opcional; si lo dejas vacío se genera solo)</span><input name="resumen" maxlength="300" /></label>
+    <div class="row2">
+      <label>URL de imagen<input type="url" name="imagen" placeholder="https://…" /></label>
+      <label>Pie de imagen<input name="pieDeImagen" /></label>
+    </div>
+    <label>Enlace de YouTube<input type="url" name="youtube" placeholder="https://www.youtube.com/watch?v=…" /></label>
+    <label>Referencias <span class="hint">una por línea (formato APA)</span><textarea name="referencias" style="min-height:90px"></textarea></label>
+    <div class="dlg-actions">
+      <button type="button" class="icon-btn" id="cancel">Cancelar</button>
+      <button type="submit" class="icon-btn btn-primary" value="ok">Guardar</button>
+    </div>
+  </form>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =====================================================================
+   CONFIGURACIÓN — cambia tu nombre y datos aquí
+   ===================================================================== */
+const CONFIG = {
+  estudiante: "Gleinys Jaramillo",
+  programa: "Psicología",
+  semestre: "3.º Semestre",
+  storageKey: "psicowiki_v2"
+};
+
+/* =====================================================================
+   TUS PÁGINAS — agrega nuevas aquí o usa el botón “Nueva página”.
+   · fecha: formato AAAA-MM-DD
+   · texto admite: ## Título, ### Subtítulo, - listas, 1. numeradas,
+     > citas, **negrita**, *cursiva*, [texto](https://enlace)
+   · referencias: lista de textos (APA)
+   ===================================================================== */
+const MIS_PAGINAS_WIKI = [
+  {
+    id: "sesgos-cognitivos",
+    materia: "Psicología Cognitiva", codigoMateria: "PSI-301",
+    fecha: "2026-11-18", tipoEntrega: "Ensayo + Video Expositivo",
+    palabrasClave: ["Heurísticos", "Kahneman", "Toma de decisiones"],
+    titulo: "Sesgos cognitivos en la toma de decisiones cotidianas",
+    resumen: "Cómo los heurísticos de disponibilidad y representatividad moldean juicios rápidos bajo incertidumbre.",
+    texto: `## Introducción al procesamiento heurístico
+En este artículo analizamos cómo los heurísticos de disponibilidad y representatividad influyen en los juicios rápidos que emitimos bajo incertidumbre. A partir de los experimentos clásicos de Daniel Kahneman y Amos Tversky, se examina por qué el cerebro humano prioriza el ahorro de energía cognitiva sobre el cálculo estadístico riguroso.
+
+## Sistemas de pensamiento (Sistema 1 y Sistema 2)
+Mientras el Sistema 1 opera de manera automática, rápida y sin esfuerzo consciente, el Sistema 2 requiere atención deliberada para resolver problemas complejos. Los sesgos aparecen cuando el Sistema 1 sustituye una pregunta difícil por una más sencilla sin que lo notemos.
+
+## Análisis audiovisual aplicado
+Como complemento de esta ficha, en el siguiente video se exponen tres ejemplos aplicados a la vida universitaria y estrategias prácticas para entrenar el pensamiento crítico.`,
+    imagen: "", pieDeImagen: "",
+    /* Pega aquí el enlace de tu video de YouTube (el anterior era un enlace de ejemplo). */
+    youtube: "",
+    referencias: ["Kahneman, D. (2011). *Pensar rápido, pensar despacio*. Debate.", "Tversky, A., & Kahneman, D. (1974). Judgment under uncertainty: Heuristics and biases. *Science, 185*(4157), 1124–1131."]
+  },
+  {
+    id: "memoria-trabajo-baddeley",
+    materia: "Psicología Cognitiva", codigoMateria: "PSI-301",
+    fecha: "2026-11-02", tipoEntrega: "Ficha de Lectura",
+    palabrasClave: ["Memoria de trabajo", "Baddeley", "Bucle fonológico"],
+    titulo: "Modelo multicomponente de la memoria de trabajo de Baddeley",
+    resumen: "El sistema activo que mantiene y manipula información durante tareas complejas, según Baddeley y Hitch.",
+    texto: `## Definición y alcance
+Alan Baddeley y Graham Hitch propusieron en 1974 sustituir el concepto unitario de memoria a corto plazo por un sistema activo capaz de mantener y manipular información temporalmente durante tareas cognitivas complejas como la comprensión lectora o el razonamiento.
+
+## Componentes principales del modelo
+El sistema está gobernado por el Ejecutivo Central, encargado de distribuir los recursos atencionales, y se apoya en tres subsistemas esclavos:
+
+- **Bucle fonológico:** información verbal y acústica.
+- **Agenda visoespacial:** imágenes y ubicación.
+- **Retén episódico:** integra información de distintas fuentes en episodios.`,
+    imagen: "", pieDeImagen: "", youtube: "",
+    referencias: ["Baddeley, A. D., & Hitch, G. (1974). Working memory. En G. H. Bower (Ed.), *The psychology of learning and motivation* (Vol. 8, pp. 47–89). Academic Press."]
+  },
+  {
+    id: "sistema-limbico-memoria-emocional",
+    materia: "Neuroanatomía Funcional", codigoMateria: "PSI-304",
+    fecha: "2026-11-04", tipoEntrega: "Informe Gráfico",
+    palabrasClave: ["Sistema límbico", "Amígdala", "Hipocampo", "Memoria de trabajo"],
+    titulo: "El sistema límbico y la consolidación de la memoria emocional",
+    resumen: "El diálogo entre amígdala e hipocampo y el papel regulador de la corteza prefrontal ventromedial.",
+    texto: `## Interacción amígdala-hipocampo
+La amígdala y el hipocampo mantienen un diálogo constante cada vez que experimentamos un evento con alta carga afectiva. Mientras el hipocampo contextualiza el espacio y el tiempo del recuerdo, la amígdala etiqueta su relevancia emocional para la supervivencia.
+
+## Regulación cortical
+La corteza prefrontal ventromedial cumple un rol inhibitorio clave sobre la reactividad amigdalina, permitiendo modular la respuesta emocional frente a estímulos previamente condicionados.`,
+    imagen: "https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&w=1000&q=80",
+    pieDeImagen: "Figura 1. Representación conceptual de redes neuronales y conectividad cortical.",
+    youtube: "", referencias: []
+  },
+  {
+    id: "apego-bowlby-ainsworth",
+    materia: "Psicología del Desarrollo I", codigoMateria: "PSI-307",
+    fecha: "2026-10-21", tipoEntrega: "Síntesis Teórica",
+    palabrasClave: ["Teoría del apego", "Bowlby", "Ainsworth"],
+    titulo: "El apego seguro en la primera infancia según John Bowlby y Mary Ainsworth",
+    resumen: "La base segura del vínculo temprano y los patrones de apego observados en la Situación Extraña.",
+    texto: `## Fundamentos de la teoría del apego
+El vínculo temprano con el cuidador principal constituye la base segura desde la cual el infante se atreve a explorar el mundo. John Bowlby planteó que esta búsqueda de proximidad tiene un valor evolutivo de protección.
+
+## Clasificación mediante la Situación Extraña
+A través del procedimiento experimental de la "Situación Extraña", Mary Ainsworth clasificó los patrones de apego en tres tipos:
+
+1. Seguro
+2. Inseguro-evitativo
+3. Inseguro-ambivalente
+
+Cada patrón repercute en los modelos operativos internos de la adultez.`,
+    imagen: "", pieDeImagen: "", youtube: "",
+    referencias: ["Bowlby, J. (1969). *Attachment and loss: Vol. 1. Attachment*. Basic Books."]
+  }
+];
+
+/* =====================================================================
+   LÓGICA DE LA WIKI (no es necesario modificar esta parte)
+   ===================================================================== */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fold = s => String(s || "").split("").map(c => { const d = c.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); return d.length ? d[0] : c; }).join("").toLowerCase();
+const slug = s => fold(s).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "x";
+
+/* ---------- Almacenamiento seguro ---------- */
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(CONFIG.storageKey + ":" + k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(CONFIG.storageKey + ":" + k, JSON.stringify(v)); return true; } catch { return false; } }
+};
+let userPages = store.get("pages", []);
+let memoryOnly = false;
+const persist = () => { if (!store.set("pages", userPages)) memoryOnly = true; };
+const allPages = () => [...MIS_PAGINAS_WIKI.map(p => ({ ...p, _user: false })), ...userPages.map(p => ({ ...p, _user: true }))];
+const byDateDesc = (a, b) => (b.fecha || "").localeCompare(a.fecha || "");
+
+/* ---------- Utilidades ---------- */
+function fechaLarga(iso) {
+  const d = new Date((iso || "") + "T12:00:00");
+  if (isNaN(d)) return iso || "";
+  const t = d.toLocaleDateString("es-CO", { day: "numeric", month: "long", year: "numeric" });
+  return t;
+}
+function youtubeId(url) {
+  if (!url) return null;
+  const m = url.match(/^.*(youtu\.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/);
+  return m && m[2].length === 11 ? m[2] : null;
+}
+const wordCount = t => (t || "").trim().split(/\s+/).filter(Boolean).length;
+const readMin = t => Math.max(1, Math.round(wordCount(t) / 200));
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("show"), 2200); }
+
+/* ---------- Mini-Markdown seguro ---------- */
+function inline(s) {
+  s = esc(s);
+  s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
+  s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  s = s.replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>");
+  s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+  return s;
+}
+function renderMarkdown(text) {
+  const lines = String(text || "").replace(/\r/g, "").split("\n").map(l => l.trim());
+  const out = [], toc = []; let para = [], list = null, hc = 0;
+  const flushP = () => { if (para.length) { out.push("<p>" + para.map(inline).join("<br>") + "</p>"); para = []; } };
+  const flushL = () => { if (list) { out.push(`<${list.t}>${list.items.map(i => "<li>" + inline(i) + "</li>").join("")}</${list.t}>`); list = null; } };
+  for (const l of lines) {
+    let m;
+    if (!l) { flushP(); flushL(); continue; }
+    if ((m = l.match(/^(#{2,3})\s+(.+)$/))) {
+      flushP(); flushL(); hc++;
+      const lvl = m[1].length, id = "sec-" + hc;
+      toc.push({ id, titulo: m[2], sub: lvl === 3 });
+      out.push(`<h${lvl} id="${id}">${inline(m[2])}</h${lvl}>`);
+    } else if ((m = l.match(/^[-*•]\s+(.+)$/))) {
+      flushP(); if (!list || list.t !== "ul") { flushL(); list = { t: "ul", items: [] }; } list.items.push(m[1]);
+    } else if ((m = l.match(/^\d+[.)]\s+(.+)$/))) {
+      flushP(); if (!list || list.t !== "ol") { flushL(); list = { t: "ol", items: [] }; } list.items.push(m[1]);
+    } else if ((m = l.match(/^>\s?(.+)$/))) {
+      flushP(); flushL(); out.push(`<blockquote>${inline(m[1])}</blockquote>`);
+    } else { flushL(); para.push(l); }
+  }
+  flushP(); flushL();
+  return { html: out.join(""), toc };
+}
+function plainText(t) { return String(t || "").replace(/^#{2,3}\s+/gm, "").replace(/[*`>]|^\s*[-\d.)]+\s+/gm, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/\s+/g, " ").trim(); }
+function autoSummary(p) {
+  if (p.resumen) return p.resumen;
+  const first = String(p.texto || "").split(/\n\s*\n/).map(b => b.trim()).find(b => b && !b.startsWith("#"));
+  const t = plainText(first || ""); return t.length > 180 ? t.slice(0, 177).trimEnd() + "…" : t;
+}
+
+/* ---------- Resaltado de búsqueda ---------- */
+function snippet(text, query) {
+  const plain = plainText(text), f = fold(plain), q = fold(query), i = f.indexOf(q);
+  if (i < 0) return esc(plain.slice(0, 150)) + (plain.length > 150 ? "…" : "");
+  const s = Math.max(0, i - 60), e = Math.min(plain.length, i + q.length + 90);
+  return (s > 0 ? "…" : "") + esc(plain.slice(s, i)) + "<mark>" + esc(plain.slice(i, i + q.length)) + "</mark>" + esc(plain.slice(i + q.length, e)) + (e < plain.length ? "…" : "");
+}
+function hi(text, query) {
+  if (!query) return esc(text);
+  const f = fold(text), q = fold(query), i = f.indexOf(q);
+  if (i < 0) return esc(text);
+  return esc(text.slice(0, i)) + "<mark>" + esc(text.slice(i, i + q.length)) + "</mark>" + esc(text.slice(i + q.length));
+}
+function matches(p, q) {
+  const n = fold(q);
+  return fold(p.titulo).includes(n) || fold(p.materia).includes(n) || fold(p.texto).includes(n) || fold(p.tipoEntrega).includes(n) || (p.palabrasClave || []).some(k => fold(k).includes(n));
+}
+
+/* ---------- Estado y rutas ---------- */
+let query = "";
+let spy = null;
+const go = hash => { if (location.hash === hash) render(); else location.hash = hash; };
+const parseRoute = () => {
+  const h = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
+  const [kind, ...rest] = h.split("/"); const val = rest.join("/");
+  if (kind === "p" && val) return { kind: "page", id: val };
+  if (kind === "materia" && val) return { kind: "subject", id: val };
+  if (kind === "tag" && val) return { kind: "tag", id: val };
+  return { kind: "home" };
+};
+
+/* ---------- Barra lateral ---------- */
+function renderTree(activeId) {
+  const pages = allPages().filter(p => !query || matches(p, query)).sort(byDateDesc);
+  const groups = {};
+  pages.forEach(p => (groups[p.materia] ||= []).push(p));
+  const el = $("#tree");
+  if (!pages.length) { el.innerHTML = `<p class="empty" style="padding:.5rem;font-size:.85rem">No hay artículos con “${esc(query)}”.</p>`; return; }
+  el.innerHTML = Object.entries(groups).map(([m, ps]) => `
+    <details class="group" open>
+      <summary><span><span class="chev">›</span> <a href="#/materia/${encodeURIComponent(slug(m))}" data-go="#/materia/${encodeURIComponent(slug(m))}" style="color:inherit;text-decoration:none">${esc(m)}</a></span><span>${ps.length}</span></summary>
+      ${ps.map(p => `<button class="page-btn ${p.id === activeId ? "active" : ""}" data-go="#/p/${encodeURIComponent(p.id)}">${esc(p.titulo)}</button>`).join("")}
+    </details>`).join("");
+  $("#nav-home").classList.toggle("active", !activeId && parseRoute().kind === "home" && !query);
+}
+
+/* ---------- Vistas ---------- */
+function viewHome() {
+  const pages = allPages().sort(byDateDesc);
+  const subjects = {}; pages.forEach(p => (subjects[p.materia] ||= []).push(p));
+  const tagCount = {}; pages.forEach(p => (p.palabrasClave || []).forEach(k => tagCount[k] = (tagCount[k] || 0) + 1));
+  const words = pages.reduce((n, p) => n + wordCount(p.texto), 0);
+  const videos = pages.filter(p => youtubeId(p.youtube)).length;
+  $("#side-toc").innerHTML = `<li><a href="#top" data-scroll="top">Inicio</a></li>`;
+  return `
+    <div id="top" class="hero">
+      <h1>Cuaderno académico de ${esc(CONFIG.programa)}</h1>
+      <p>Apuntes, fichas de lectura, ensayos y exposiciones de ${esc(CONFIG.semestre.toLowerCase())}, organizados como una enciclopedia personal con búsqueda y enlaces entre temas.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>${pages.length}</b><span>Artículos</span></div>
+      <div class="stat"><b>${Object.keys(subjects).length}</b><span>Asignaturas</span></div>
+      <div class="stat"><b>${words.toLocaleString("es-CO")}</b><span>Palabras</span></div>
+      <div class="stat"><b>${videos}</b><span>Videos</span></div>
+    </div>
+    <h2 class="home-h">Actualizado recientemente</h2>
+    <div class="cards">${pages.slice(0, 6).map(cardHtml).join("") || '<p class="empty">Aún no hay artículos. Usa “Nueva página”.</p>'}</div>
+    <h2 class="home-h">Asignaturas</h2>
+    <div class="cards">${Object.entries(subjects).map(([m, ps]) => `
+      <button class="card" data-go="#/materia/${encodeURIComponent(slug(m))}">
+        <span class="k">${esc(ps[0].codigoMateria || "Asignatura")}</span><span class="t">${esc(m)}</span>
+        <span class="d">${ps.length} ${ps.length === 1 ? "artículo" : "artículos"}</span></button>`).join("")}</div>
+    <h2 class="home-h">Conceptos clave</h2>
+    <div class="cloud">${Object.entries(tagCount).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([k, n]) => `<button class="tag" data-go="#/tag/${encodeURIComponent(k)}">${esc(k)}${n > 1 ? " · " + n : ""}</button>`).join("")}</div>`;
+}
+function cardHtml(p) {
+  return `<button class="card" data-go="#/p/${encodeURIComponent(p.id)}">
+    <span class="k">${esc(p.materia)} · ${esc(fechaLarga(p.fecha))}</span>
+    <span class="t">${esc(p.titulo)}</span>
+    <span class="d">${esc(autoSummary(p))}</span></button>`;
+}
+function viewList(title, kicker, pages) {
+  $("#side-toc").innerHTML = `<li><a href="#top" data-scroll="top">Inicio de la lista</a></li>`;
+  return `<div class="crumbs" id="top"><button data-go="#/">PsicoWiki</button><span>/</span><span>${esc(kicker)}</span></div>
+    <header class="article-head"><h1>${esc(title)}</h1><div class="meta-line"><span>${pages.length} ${pages.length === 1 ? "artículo" : "artículos"}</span></div></header>
+    <div class="cards">${pages.sort(byDateDesc).map(cardHtml).join("") || '<p class="empty">Sin resultados.</p>'}</div>`;
+}
+function viewSearch() {
+  const res = allPages().filter(p => matches(p, query)).sort(byDateDesc);
+  $("#side-toc").innerHTML = `<li><a href="#top" data-scroll="top">Resultados</a></li>`;
+  return `<div id="top" class="crumbs"><button data-go="#/">PsicoWiki</button><span>/</span><span>Búsqueda</span></div>
+    <header class="article-head"><h1>Resultados para “${esc(query)}”</h1><div class="meta-line"><span>${res.length} ${res.length === 1 ? "resultado" : "resultados"}</span></div></header>
+    ${res.map(p => `<button class="result" data-go="#/p/${encodeURIComponent(p.id)}">
+      <div class="rm">${esc(p.materia)} · ${esc(fechaLarga(p.fecha))}</div>
+      <div class="rt">${hi(p.titulo, query)}</div>
+      <div class="rs">${snippet(p.texto, query)}</div></button>`).join("") || '<p class="empty">No se encontraron coincidencias. Prueba con otra palabra clave.</p>'}`;
+}
+function viewPage(p) {
+  const { html, toc } = renderMarkdown(p.texto);
+  const vid = youtubeId(p.youtube);
+  const all = allPages();
+  const sameSubject = all.filter(x => x.materia === p.materia).sort((a, b) => (a.fecha || "").localeCompare(b.fecha || ""));
+  const idx = sameSubject.findIndex(x => x.id === p.id);
+  const prev = sameSubject[idx - 1], next = sameSubject[idx + 1];
+  const kws = new Set((p.palabrasClave || []).map(fold));
+  const related = all.filter(x => x.id !== p.id).map(x => ({ x, score: (x.palabrasClave || []).filter(k => kws.has(fold(k))).length + (x.materia === p.materia ? .5 : 0) }))
+    .filter(r => r.score > 0).sort((a, b) => b.score - a.score).slice(0, 5).map(r => r.x);
+
+  $("#side-toc").innerHTML = toc.length
+    ? toc.map(s => `<li class="${s.sub ? "sub" : ""}"><a href="#${s.id}" data-scroll="${s.id}" data-spy="${s.id}">${esc(s.titulo)}</a></li>`).join("")
+    : `<li><a href="#top" data-scroll="top">Inicio del artículo</a></li>`;
+
+  const tags = (p.palabrasClave || []).map(t => `<button class="tag" data-go="#/tag/${encodeURIComponent(t)}">${esc(t)}</button>`).join("") || '<span class="tag">Psicología</span>';
+  const refs = (p.referencias || []).filter(Boolean);
+  const nav = (x, cls, lab) => x ? `<button class="${cls}" data-go="#/p/${encodeURIComponent(x.id)}"><small>${lab}</small>${esc(x.titulo)}</button>` : "<span></span>";
+
+  return `
+    <div class="crumbs" id="top">
+      <button data-go="#/">PsicoWiki</button><span>/</span>
+      <button data-go="#/materia/${encodeURIComponent(slug(p.materia))}">${esc(p.materia)}</button><span>/</span>
+      <span>${esc(p.titulo)}</span>
+    </div>
+    <header class="article-head">
+      <h1>${esc(p.titulo)}</h1>
+      <div class="meta-line"><span>📅 ${esc(fechaLarga(p.fecha))}</span><span>⏱ ${readMin(p.texto)} min de lectura</span><span>${wordCount(p.texto)} palabras</span></div>
+      <div class="sub-note">De PsicoWiki, archivo de apuntes y tareas de ${esc(CONFIG.semestre.toLowerCase())} de ${esc(CONFIG.programa)}.</div>
+    </header>
+
+    <aside class="infobox">
+      <div class="infobox-h">Ficha Académica</div>
+      <div class="ib-row"><span class="ib-label">Asignatura</span><span class="ib-value">${esc(p.materia)}${p.codigoMateria ? ` (${esc(p.codigoMateria)})` : ""}</span></div>
+      <div class="ib-row"><span class="ib-label">Fecha de registro</span><span class="ib-value">${esc(fechaLarga(p.fecha))}</span></div>
+      <div class="ib-row"><span class="ib-label">Formato</span><span class="ib-value">${esc(p.tipoEntrega || "Apunte de clase")}</span></div>
+      <div class="ib-row"><span class="ib-label">Conceptos clave</span><div class="tags">${tags}</div></div>
+    </aside>
+
+    ${autoSummary(p) ? `<div class="summary"><b>Resumen</b>${esc(autoSummary(p))}</div>` : ""}
+    ${toc.length ? `<nav class="toc"><div class="toc-title">Contenido de la ficha</div><ol>${toc.map(s => `<li class="${s.sub ? "sub" : ""}"><a href="#${s.id}" data-scroll="${s.id}">${esc(s.titulo)}</a></li>`).join("")}</ol></nav>` : ""}
+
+    <div class="body">${html}</div>
+
+    ${p.imagen ? `<figure class="media"><img src="${esc(p.imagen)}" alt="${esc(p.pieDeImagen || p.titulo)}" loading="lazy" data-hide-on-error>
+      <figcaption class="caption"><span>${esc(p.pieDeImagen || "Recurso visual adjunto")}</span><span>Archivo gráfico</span></figcaption></figure>` : ""}
+    ${vid ? `<div class="media"><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${vid}" title="${esc(p.titulo)}" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <div class="caption"><span>Exposición / Recurso audiovisual de YouTube</span><span>Video incrustado</span></div></div>` : ""}
+
+    ${refs.length ? `<section class="refs"><h3>Referencias</h3><ul>${refs.map(r => `<li>${inline(r)}</li>`).join("")}</ul></section>` : ""}
+
+    ${(prev || next) ? `<div class="pager">${nav(prev, "prev", "← Anterior en la materia")}${nav(next, "next", "Siguiente en la materia →")}</div>` : ""}
+
+    ${related.length ? `<section class="seealso"><h3>Véase también</h3><div class="pills">${related.map(r => `<button class="pill" data-go="#/p/${encodeURIComponent(r.id)}">${esc(r.titulo)} · <small>${esc(r.materia)}</small></button>`).join("")}</div></section>` : ""}
+
+    <div class="actions">
+      <button class="icon-btn" data-act="copy">🔗 Copiar enlace</button>
+      <button class="icon-btn" data-act="print">🖨 Imprimir / PDF</button>
+      ${p._user ? `<button class="icon-btn" data-act="edit" data-id="${esc(p.id)}">✏️ Editar</button><button class="icon-btn" data-act="delete" data-id="${esc(p.id)}">🗑 Eliminar</button>` : ""}
+    </div>`;
+}
+
+/* ---------- Render principal ---------- */
+function render() {
+  const main = $("#main"), r = parseRoute(), pages = allPages();
+  let html = "", activeId = null, title = "PsicoWiki — Cuaderno Académico";
+
+  if (query) html = viewSearch();
+  else if (r.kind === "page") {
+    const p = pages.find(x => x.id === r.id);
+    if (p) { html = viewPage(p); activeId = p.id; title = p.titulo + " — PsicoWiki"; }
+    else html = `<div id="top"><h1 style="font-family:var(--serif)">Página no encontrada</h1><p class="empty">Esta página no existe o fue eliminada. <button class="pill" data-go="#/">Volver al inicio</button></p></div>`;
+  } else if (r.kind === "subject") {
+    const ps = pages.filter(p => slug(p.materia) === r.id);
+    html = viewList(ps[0] ? ps[0].materia : "Asignatura", ps[0] ? (ps[0].codigoMateria || "Asignatura") : "Asignatura", ps);
+  } else if (r.kind === "tag") {
+    const ps = pages.filter(p => (p.palabrasClave || []).some(k => fold(k) === fold(r.id)));
+    html = viewList("Concepto: " + r.id, "Concepto clave", ps);
+  } else html = viewHome();
+
+  main.innerHTML = html;
+  document.title = title;
+  renderTree(activeId);
+  $$("img[data-hide-on-error]", main).forEach(img => img.addEventListener("error", () => img.closest(".media").remove()));
+  setupSpy();
+  closeNav();
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+/* ---------- Scroll-spy + progreso ---------- */
+function setupSpy() {
+  if (spy) spy.disconnect();
+  const heads = $$("#main .body h2, #main .body h3");
+  if (!heads.length) return;
+  spy = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        $$("#side-toc a").forEach(a => a.classList.toggle("on", a.dataset.spy === en.target.id));
+      }
+    });
+  }, { rootMargin: "-80px 0px -70% 0px" });
+  heads.forEach(h => spy.observe(h));
+}
+addEventListener("scroll", () => {
+  const h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+  $("#progress").style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+}, { passive: true });
+
+/* ---------- Navegación móvil ---------- */
+const closeNav = () => document.body.classList.remove("nav-open");
+$("#menu-btn").addEventListener("click", () => document.body.classList.toggle("nav-open"));
+$("#scrim").addEventListener("click", closeNav);
+
+/* ---------- Eventos globales (delegación) ---------- */
+document.addEventListener("click", e => {
+  const sc = e.target.closest("[data-scroll]");
+  if (sc) {
+    e.preventDefault();
+    const t = document.getElementById(sc.dataset.scroll);
+    if (t) t.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (sc.dataset.spy) $$("#side-toc a").forEach(a => a.classList.toggle("on", a === sc));
+    return;
+  }
+  const g = e.target.closest("[data-go]");
+  if (g) { e.preventDefault(); if (query) { query = ""; $("#q").value = ""; } go(g.dataset.go); return; }
+  const a = e.target.closest("[data-act]");
+  if (a) {
+    const act = a.dataset.act;
+    if (act === "print") window.print();
+    if (act === "copy") { (navigator.clipboard ? navigator.clipboard.writeText(location.href) : Promise.reject()).then(() => toast("Enlace copiado"), () => toast("No se pudo copiar el enlace")); }
+    if (act === "edit") openEditor(a.dataset.id);
+    if (act === "delete" && confirm("¿Eliminar esta página? Esta acción no se puede deshacer.")) {
+      userPages = userPages.filter(p => p.id !== a.dataset.id); persist(); toast("Página eliminada"); go("#/");
+    }
+  }
+  const sum = e.target.closest("details.group summary a");
+  if (sum) { e.stopPropagation(); }
+});
+$("#nav-home").addEventListener("click", () => { query = ""; $("#q").value = ""; go("#/"); });
+$("#brand").addEventListener("click", () => { query = ""; $("#q").value = ""; go("#/"); });
+addEventListener("hashchange", render);
+
+/* ---------- Búsqueda ---------- */
+let qt;
+$("#q").addEventListener("input", e => { clearTimeout(qt); qt = setTimeout(() => { query = e.target.value.trim(); render(); }, 120); });
+$("#q").addEventListener("keydown", e => { if (e.key === "Escape") { e.target.value = ""; query = ""; e.target.blur(); render(); } });
+document.addEventListener("keydown", e => {
+  const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+  if ((e.key === "/" && !typing) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k")) { e.preventDefault(); $("#q").focus(); $("#q").select(); }
+});
+
+/* ---------- Tema ---------- */
+function applyTheme(t) {
+  document.documentElement.setAttribute("data-theme", t);
+  $("#theme-btn").textContent = t === "dark" ? "☀️" : "🌙";
+}
+applyTheme(store.get("theme", "light"));
+$("#theme-btn").addEventListener("click", () => {
+  const t = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  applyTheme(t); store.set("theme", t);
+});
+
+/* ---------- Editor de páginas ---------- */
+const dlg = $("#dlg"), form = $("#form");
+let editingId = null;
+function fillMaterias() { $("#materias").innerHTML = [...new Set(allPages().map(p => p.materia))].map(m => `<option value="${esc(m)}">`).join(""); }
+function openEditor(id) {
+  editingId = id || null; fillMaterias(); form.reset();
+  $("#dlg-title").textContent = id ? "Editar página" : "Nueva página";
+  const p = id ? userPages.find(x => x.id === id) : null;
+  if (p) {
+    for (const [k, v] of Object.entries(p)) { const f = form.elements[k]; if (!f) continue; f.value = Array.isArray(v) ? (k === "referencias" ? v.join("\n") : v.join(", ")) : (v || ""); }
+  } else form.elements.fecha.value = new Date().toISOString().slice(0, 10);
+  dlg.showModal();
+}
+$("#new-btn").addEventListener("click", () => openEditor());
+$("#cancel").addEventListener("click", () => dlg.close());
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  const f = Object.fromEntries(new FormData(form).entries());
+  const page = {
+    id: editingId || ("u-" + Date.now().toString(36)),
+    titulo: f.titulo.trim(), materia: f.materia.trim(), codigoMateria: (f.codigoMateria || "").trim(),
+    fecha: f.fecha, tipoEntrega: (f.tipoEntrega || "").trim(),
+    palabrasClave: (f.palabrasClave || "").split(",").map(s => s.trim()).filter(Boolean),
+    texto: f.texto, resumen: (f.resumen || "").trim(), imagen: (f.imagen || "").trim(), pieDeImagen: (f.pieDeImagen || "").trim(),
+    youtube: (f.youtube || "").trim(), referencias: (f.referencias || "").split("\n").map(s => s.trim()).filter(Boolean)
+  };
+  if (editingId) userPages = userPages.map(p => p.id === editingId ? page : p); else userPages.push(page);
+  persist(); dlg.close();
+  toast(memoryOnly ? "Guardada solo en esta sesión (el navegador bloquea el almacenamiento)" : "Página guardada");
+  go("#/p/" + encodeURIComponent(page.id)); render();
+});
+
+/* ---------- Exportar / Importar ---------- */
+$("#export-btn").addEventListener("click", () => {
+  if (!userPages.length) { toast("Aún no tienes páginas creadas desde el editor"); return; }
+  const blob = new Blob([JSON.stringify(userPages, null, 2)], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "psicowiki-paginas.json"; a.click(); URL.revokeObjectURL(a.href);
+});
+$("#import-btn").addEventListener("click", () => $("#import-file").click());
+$("#import-file").addEventListener("change", async e => {
+  const file = e.target.files[0]; if (!file) return;
+  try {
+    const data = JSON.parse(await file.text());
+    if (!Array.isArray(data)) throw 0;
+    const ids = new Set(allPages().map(p => p.id)); let n = 0;
+    data.forEach(p => { if (p && p.titulo && p.materia && p.texto) { if (ids.has(p.id)) p.id = "u-" + Date.now().toString(36) + n; ids.add(p.id); userPages.push({ ...p, id: p.id || "u-" + Date.now().toString(36) + n }); n++; } });
+    persist(); toast(n + " página(s) importadas"); render();
+  } catch { toast("El archivo no tiene un formato válido"); }
+  e.target.value = "";
+});
+
+/* ---------- Inicio ---------- */
+$("#student-name").textContent = CONFIG.estudiante;
+$("#badge").textContent = "Estudiante · " + CONFIG.semestre;
+$("#brand-sub").textContent = "Enciclopedia Personal · " + CONFIG.semestre;
+render();
+</script>
+</body>
+</html>
