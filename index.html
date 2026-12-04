@@ -114,7 +114,8 @@ details.group[open] summary .chev{transform:rotate(90deg)}
 .body .hl{display:none}
 
 .media{clear:both;margin:2rem 0;background:var(--bg-outer);border:1px solid var(--border);border-radius:8px;padding:.8rem}
-.media img{width:100%;max-height:460px;object-fit:cover;display:block;border-radius:5px}
+.media img{display:block;width:auto;height:auto;max-width:100%;max-height:85vh;margin:0 auto;border-radius:5px}
+.media a{display:block;cursor:zoom-in}
 .video{position:relative;width:100%;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:5px;background:#111}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .caption{margin-top:.6rem;font-size:.8rem;color:var(--muted);display:flex;justify-content:space-between;gap:1rem}
@@ -201,12 +202,736 @@ label textarea{min-height:190px;resize:vertical;font-family:var(--mono);font-siz
   .stats{grid-template-columns:repeat(2,1fr)}
   .row2,.pager{grid-template-columns:1fr}
 }
+@media (max-width:560px){.brand-text{display:none}}
 @media print{
-  .topbar,.nav,.aside,.actions,.pager,.seealso,#progress,#scrim{display:none!important}
+  .topbar,.nav,.aside,.actions,.pager,.juego .j-bar,.seealso,#progress,#scrim{display:none!important}
   .shell{display:block}.sheet{border:none;padding:0;background:#fff}body{background:#fff;color:#000}
   .video{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* =====================================================================
+   JUEGO INTERACTIVO (estilos aislados bajo .juego; usa el tema de la wiki)
+   ===================================================================== */
+.juego{
+  --bg-paper:var(--bg-outer); --surface-white:var(--bg-sheet); --surface-subtle:var(--bg-soft);
+  --ink-primary:var(--ink); --ink-secondary:var(--muted); --border-hairline:var(--border); --border-strong:var(--muted);
+  --accent-cobalt:#1B4DFF; --accent-cobalt-hover:#143CC7; --accent-cobalt-tint:rgba(27,77,255,.08);
+  --semantic-emerald:#12805C; --semantic-emerald-tint:rgba(18,128,92,.09);
+  --semantic-carmine:#C93B2B; --semantic-carmine-tint:rgba(201,59,43,.09); --on-accent:#fff;
+  --font-display:var(--serif); --font-sans:var(--sans);
+  --text-hero:clamp(2rem,3.6vw,2.8rem); --text-lg:clamp(1.2rem,2vw,1.4rem); --text-base:1rem; --text-sm:.875rem;
+  --radius-sm:8px; --radius-md:12px; --radius-lg:16px; --shadow-card:var(--shadow);
+  --transition-fast:180ms cubic-bezier(.2,0,0,1); --transition-smooth:320ms cubic-bezier(.16,1,.3,1);
+  line-height:1.62; clear:both;
+}
+:root[data-theme="dark"] .juego{
+  --accent-cobalt:#8EA8FF; --accent-cobalt-hover:#A9BDFF; --accent-cobalt-tint:rgba(142,168,255,.13);
+  --semantic-emerald:#4CC79B; --semantic-emerald-tint:rgba(76,199,155,.13);
+  --semantic-carmine:#F08070; --semantic-carmine-tint:rgba(240,128,112,.13); --on-accent:#10131c;
+}
+.juego[hidden]{display:none}
+.juego .j-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;margin-bottom:1.5rem}
+.juego .j-actions{display:flex;flex-wrap:wrap;gap:.4rem}
+@media (prefers-reduced-motion: reduce){
+
+}
+.juego .tabular{
+      font-variant-numeric: tabular-nums;
+}
+.juego .topbar-actions{
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-shrink: 0;
+}
+.juego .nav-btn{
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink-secondary);
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 0.45rem 0.75rem;
+      cursor: pointer;
+      transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      white-space: nowrap;
+}
+.juego .nav-btn:hover{
+      color: var(--ink-primary);
+      background-color: var(--surface-subtle);
+}
+.juego .nav-btn.active-link{
+      color: var(--accent-cobalt);
+      border-color: var(--border-hairline);
+      background-color: var(--surface-white);
+}
+.juego .view-panel{
+      display: none;
+      animation: panelFade var(--transition-smooth) forwards;
+}
+.juego .view-panel.is-active{
+      display: block;
+}
+@keyframes panelFade{
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+.juego .hero-stage{
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto;
+}
+.juego .hero-orbit{
+      width: 100%;
+      max-width: 340px;
+      margin: 0 auto 1.5rem;
+      display: block;
+}
+.juego .hero-title{
+      font-family: var(--font-display);
+      font-size: var(--text-hero);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      color: var(--ink-primary);
+      margin-bottom: 1.15rem;
+}
+.juego .hero-objective{
+      font-size: var(--text-base);
+      color: var(--ink-secondary);
+      max-width: 60ch;
+      margin: 0 auto 2rem;
+}
+.juego .rules-box{
+      background-color: var(--surface-white);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem 1.75rem;
+      text-align: left;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 2rem;
+}
+.juego .rules-heading{
+      font-family: var(--font-display);
+      font-size: var(--text-lg);
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border-hairline);
+}
+.juego .rules-list{
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+}
+.juego .rules-list li{
+      display: grid;
+      grid-template-columns: 1.75rem 1fr;
+      gap: 0.65rem;
+      align-items: start;
+      font-size: var(--text-base);
+      color: var(--ink-primary);
+}
+.juego .rule-num{
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: var(--text-base);
+      color: var(--accent-cobalt);
+      line-height: 1.55;
+}
+.juego .hero-cta-group{
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+}
+.juego .btn-primary{
+      font-family: var(--font-sans);
+      font-size: var(--text-base);
+      font-weight: 600;
+      color: var(--on-accent);
+      background-color: var(--accent-cobalt);
+      border: 1px solid var(--accent-cobalt);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      min-height: 48px;
+      box-shadow: 0 4px 14px rgba(27, 77, 255, 0.22);
+      transition: background-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+.juego .btn-primary:hover:not(:disabled){
+      background-color: var(--accent-cobalt-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(27, 77, 255, 0.28);
+}
+.juego .btn-primary:active:not(:disabled){
+      transform: translateY(0);
+}
+.juego .btn-primary:disabled{
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+}
+.juego .btn-secondary{
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink-primary);
+      background-color: var(--surface-white);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 0.7rem 1.25rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 44px;
+      transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+.juego .btn-secondary:hover{
+      background-color: var(--surface-subtle);
+      border-color: var(--ink-primary);
+}
+.juego .challenge-card{
+      background-color: var(--surface-white);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.35rem, 3.5vw, 2.25rem);
+      box-shadow: var(--shadow-card);
+}
+.juego .challenge-header{
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1.15rem;
+      margin-bottom: 1.35rem;
+      border-bottom: 1px solid var(--border-hairline);
+}
+.juego .step-tracker{
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+}
+.juego .step-dot{
+      height: 6px;
+      width: 34px;
+      border-radius: 99px;
+      background-color: var(--border-hairline);
+      transition: background-color var(--transition-fast), width var(--transition-fast);
+}
+.juego .step-dot.is-current{
+      background-color: var(--accent-cobalt);
+      width: 48px;
+}
+.juego .step-dot.is-done-ok{
+      background-color: var(--semantic-emerald);
+}
+.juego .step-dot.is-done-trap{
+      background-color: var(--semantic-carmine);
+}
+.juego .step-label{
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin-left: 0.35rem;
+}
+.juego .timer-box{
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.4rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-paper);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink-primary);
+}
+.juego .timer-box.is-urgent{
+      border-color: var(--semantic-carmine);
+      background-color: var(--semantic-carmine-tint);
+      color: var(--semantic-carmine);
+}
+.juego .timer-box.is-calm{
+      border-color: var(--semantic-emerald);
+      background-color: var(--semantic-emerald-tint);
+      color: var(--semantic-emerald);
+}
+.juego .timer-bar-track{
+      width: 68px;
+      height: 6px;
+      background-color: rgba(20, 23, 26, 0.1);
+      border-radius: 99px;
+      overflow: hidden;
+}
+.juego .timer-bar-fill{
+      height: 100%;
+      width: 100%;
+      background-color: var(--accent-cobalt);
+      transition: width 100ms linear, background-color var(--transition-fast);
+}
+.juego .timer-box.is-urgent .timer-bar-fill{
+      background-color: var(--semantic-carmine);
+}
+.juego .timer-box.is-calm .timer-bar-fill{
+      background-color: var(--semantic-emerald);
+}
+.juego .challenge-title{
+      font-family: var(--font-display);
+      font-size: var(--text-lg);
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin-bottom: 0.75rem;
+      line-height: 1.3;
+}
+.juego .challenge-prompt{
+      font-size: var(--text-base);
+      color: var(--ink-secondary);
+      margin-bottom: 1.25rem;
+}
+.juego .segmented-control{
+      display: inline-flex;
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      margin-bottom: 1.25rem;
+      max-width: 100%;
+      flex-wrap: wrap;
+      gap: 3px;
+}
+.juego .seg-btn{
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink-secondary);
+      background: transparent;
+      border: none;
+      border-radius: 6px;
+      padding: 0.45rem 0.85rem;
+      cursor: pointer;
+      transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+.juego .seg-btn.is-selected{
+      background-color: var(--surface-white);
+      color: var(--ink-primary);
+      box-shadow: 0 1px 3px rgba(20, 23, 26, 0.08);
+}
+.juego .stimulus-stage{
+      background-color: var(--bg-paper);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: clamp(1.25rem, 3vw, 1.85rem);
+      margin-bottom: 1.4rem;
+      position: relative;
+}
+.juego .stimulus-sentence{
+      font-family: var(--font-sans);
+      font-size: clamp(1.1rem, 2.3vw, 1.35rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1.65;
+      color: var(--ink-primary);
+      text-align: center;
+      user-select: none;
+      transition: filter 260ms ease, opacity 260ms ease;
+}
+.juego .stimulus-sentence.is-masked{
+      filter: blur(7px);
+      opacity: 0.35;
+}
+.juego .f-highlight{
+      display: inline-block;
+      background-color: var(--accent-cobalt);
+      color: var(--on-accent);
+      padding: 0 4px;
+      border-radius: 4px;
+      margin: 0 1px;
+      font-weight: 700;
+}
+.juego .stimulus-toolbar{
+      margin-top: 1rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: var(--text-sm);
+      color: var(--ink-secondary);
+}
+.juego .illusion-lab{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+      align-items: center;
+}
+.juego .illusion-card{
+      background: var(--surface-white);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      text-align: center;
+}
+.juego .illusion-caption{
+      font-size: var(--text-sm);
+      color: var(--ink-secondary);
+      margin-top: 0.65rem;
+}
+.juego .riddle-quote{
+      font-family: var(--font-display);
+      font-size: clamp(1.12rem, 2.2vw, 1.32rem);
+      font-weight: 500;
+      line-height: 1.55;
+      color: var(--ink-primary);
+}
+.juego .pressure-pulse{
+      animation: pressureBeat 0.85s infinite ease-in-out;
+}
+@keyframes pressureBeat{
+      0%, 100% { border-color: var(--border-hairline); }
+      50% { border-color: var(--semantic-carmine); }
+    }
+.juego .question-prompt{
+      font-size: var(--text-base);
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 0.85rem;
+}
+.juego .options-grid{
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-bottom: 1.4rem;
+}
+.juego .option-card{
+      width: 100%;
+      text-align: left;
+      background-color: var(--surface-white);
+      border: 1.5px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1.15rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      min-height: 52px;
+      font-family: var(--font-sans);
+      font-size: var(--text-base);
+      color: var(--ink-primary);
+      transition: border-color var(--transition-fast), background-color var(--transition-fast), transform var(--transition-fast);
+}
+.juego .option-card:hover:not(:disabled){
+      border-color: var(--accent-cobalt);
+      background-color: var(--accent-cobalt-tint);
+}
+.juego .option-card.is-selected{
+      border-color: var(--accent-cobalt);
+      background-color: var(--accent-cobalt-tint);
+      font-weight: 600;
+}
+.juego .option-card.is-correct{
+      border-color: var(--semantic-emerald);
+      background-color: var(--semantic-emerald-tint);
+      color: var(--ink-primary);
+      font-weight: 600;
+}
+.juego .option-card.is-wrong{
+      border-color: var(--semantic-carmine);
+      background-color: var(--semantic-carmine-tint);
+      color: var(--ink-primary);
+}
+.juego .option-card:disabled{
+      cursor: default;
+}
+.juego .option-key{
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      flex-shrink: 0;
+      background-color: var(--bg-paper);
+      color: var(--ink-primary);
+}
+.juego .option-card.is-selected .option-key{
+      background-color: var(--accent-cobalt);
+      border-color: var(--accent-cobalt);
+      color: var(--on-accent);
+}
+.juego .option-card.is-correct .option-key{
+      background-color: var(--semantic-emerald);
+      border-color: var(--semantic-emerald);
+      color: var(--on-accent);
+}
+.juego .option-card.is-wrong .option-key{
+      background-color: var(--semantic-carmine);
+      border-color: var(--semantic-carmine);
+      color: var(--on-accent);
+}
+.juego .challenge-actions{
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+}
+.juego .result-drawer{
+      margin-top: 1.5rem;
+      padding: 1.35rem 1.5rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-paper);
+      animation: panelFade var(--transition-smooth) forwards;
+}
+.juego .result-drawer.state-success{
+      border-left: 4px solid var(--semantic-emerald);
+      background-color: var(--semantic-emerald-tint);
+}
+.juego .result-drawer.state-trap{
+      border-left: 4px solid var(--semantic-carmine);
+      background-color: var(--semantic-carmine-tint);
+}
+.juego .result-headline{
+      font-family: var(--font-display);
+      font-size: var(--text-lg);
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 0.55rem;
+}
+.juego .result-explanation{
+      font-size: var(--text-base);
+      color: var(--ink-primary);
+      max-width: 65ch;
+      margin-bottom: 1.15rem;
+}
+.juego .report-section{
+      background-color: var(--surface-white);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.5rem, 4vw, 2.5rem);
+      box-shadow: var(--shadow-card);
+      margin-bottom: 1.75rem;
+}
+.juego .report-title{
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--ink-primary);
+      margin-bottom: 0.65rem;
+}
+.juego .report-lead{
+      font-size: var(--text-base);
+      color: var(--ink-secondary);
+      max-width: 65ch;
+      margin-bottom: 1.75rem;
+}
+.juego .diagnosis-grid{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+}
+.juego .diagnosis-item{
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+      background-color: var(--bg-paper);
+}
+.juego .diagnosis-item.is-passed{
+      border-top: 3px solid var(--semantic-emerald);
+}
+.juego .diagnosis-item.is-trapped{
+      border-top: 3px solid var(--semantic-carmine);
+}
+.juego .diagnosis-process{
+      font-family: var(--font-display);
+      font-size: var(--text-base);
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 0.35rem;
+}
+.juego .diagnosis-status{
+      font-size: var(--text-sm);
+      font-weight: 600;
+      margin-bottom: 0.45rem;
+}
+.juego .diagnosis-status.ok{
+      color: var(--semantic-emerald);
+}
+.juego .diagnosis-status.trap{
+      color: var(--semantic-carmine);
+}
+.juego .diagnosis-detail{
+      font-size: var(--text-sm);
+      color: var(--ink-secondary);
+}
+.juego .gears-figure{
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      background-color: var(--bg-paper);
+      padding: 1.25rem;
+      margin: 1.5rem 0;
+      text-align: center;
+}
+.juego .gears-svg{
+      width: 100%;
+      max-width: 520px;
+      height: auto;
+      margin: 0 auto;
+      display: block;
+}
+.juego .gear-spin-cw{
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: spinCW 22s linear infinite;
+}
+.juego .gear-spin-ccw{
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: spinCCW 22s linear infinite;
+}
+@keyframes spinCW{
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+@keyframes spinCCW{
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+.juego .gears-caption{
+      font-size: var(--text-sm);
+      color: var(--ink-secondary);
+      margin-top: 0.75rem;
+}
+.juego .editorial-block{
+      max-width: 65ch;
+      padding-top: 1.5rem;
+      margin-top: 1.5rem;
+      border-top: 1px solid var(--border-hairline);
+}
+.juego .editorial-block:first-child{
+      padding-top: 0;
+      margin-top: 0;
+      border-top: none;
+}
+.juego .editorial-heading{
+      font-family: var(--font-display);
+      font-size: var(--text-lg);
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin-bottom: 0.85rem;
+}
+.juego .editorial-text{
+      font-size: var(--text-base);
+      color: var(--ink-primary);
+      margin-bottom: 1rem;
+}
+.juego .process-ordered{
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      margin-bottom: 0.5rem;
+}
+.juego .process-ordered li{
+      display: grid;
+      grid-template-columns: 1.65rem 1fr;
+      gap: 0.65rem;
+      font-size: var(--text-base);
+      color: var(--ink-primary);
+}
+.juego .process-ordered strong{
+      color: var(--accent-cobalt);
+      font-family: var(--font-display);
+}
+.juego .references-list{
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      font-size: var(--text-sm);
+      color: var(--ink-secondary);
+}
+.juego .references-list li{
+      padding-left: 1.25rem;
+      text-indent: -1.25rem;
+}
+.juego .toast-notice{
+      position: fixed;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background-color: var(--ink-primary);
+      color: var(--on-accent);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      padding: 0.65rem 1.15rem;
+      border-radius: var(--radius-sm);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 200ms ease, transform 200ms ease;
+      z-index: 60;
+      max-width: 90vw;
+      text-align: center;
+}
+.juego .toast-notice.is-visible{
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+}
+@media (max-width: 560px){
+.juego .challenge-actions{
+      flex-direction: column;
+      align-items: stretch;
+}
+.juego .btn-primary, .juego .btn-secondary{
+      width: 100%;
+}
+}
+.juego svg [fill="#FFFFFF"]{fill:var(--surface-white)}
+.juego svg [stroke="#FFFFFF"]{stroke:var(--surface-white)}
+.juego svg [fill="#F7F5F0"]{fill:var(--bg-paper)}
+.juego svg [stroke="#F7F5F0"]{stroke:var(--bg-paper)}
+.juego svg [fill="#14171A"]{fill:var(--ink-primary)}
+.juego svg [stroke="#14171A"]{stroke:var(--ink-primary)}
+.juego svg [fill="#4A5158"]{fill:var(--ink-secondary)}
+.juego svg [stroke="#4A5158"]{stroke:var(--ink-secondary)}
+.juego svg [fill="#DCD7CC"]{fill:var(--border-hairline)}
+.juego svg [stroke="#DCD7CC"]{stroke:var(--border-hairline)}
+.juego svg [fill="#1B4DFF"]{fill:var(--accent-cobalt)}
+.juego svg [stroke="#1B4DFF"]{stroke:var(--accent-cobalt)}
+.juego svg [fill="#12805C"]{fill:var(--semantic-emerald)}
+.juego svg [stroke="#12805C"]{stroke:var(--semantic-emerald)}
+.juego svg [fill="#C93B2B"]{fill:var(--semantic-carmine)}
+.juego svg [stroke="#C93B2B"]{stroke:var(--semantic-carmine)}
+.juego .toast-notice{color:var(--bg-sheet)}
 </style>
 </head>
 <body>
@@ -234,6 +959,7 @@ label textarea{min-height:190px;resize:vertical;font-family:var(--mono);font-siz
       <p>Archivo estructurado de ensayos, fichas teóricas y exposiciones en video.</p>
     </div>
     <button class="nav-home" id="nav-home">🏠 Inicio</button>
+    <button class="nav-home" id="nav-game" data-go="#/p/juego-procesos">🎮 Juego interactivo</button>
     <div id="tree"></div>
     <div class="nav-foot">
       <button class="icon-btn" id="export-btn">⬇ Exportar mis páginas</button>
@@ -242,7 +968,248 @@ label textarea{min-height:190px;resize:vertical;font-family:var(--mono);font-siz
     </div>
   </aside>
 
-  <main class="sheet" id="main" tabindex="-1"></main>
+  <main class="sheet" id="main" tabindex="-1">
+    <div id="view"></div>
+    <div id="game-view" class="juego" hidden>
+      <nav class="j-bar" aria-label="Navegación del juego">
+        <button type="button" class="nav-btn" id="btnHomeBrand">← Portada del juego</button>
+        <div class="j-actions">
+        <button type="button" class="nav-btn" id="btnToggleAudio" aria-pressed="true" title="Activar o silenciar efectos sonoros">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path id="audioWave1" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path id="audioWave2" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <span id="audioLabel">Sonido</span>
+        </button>
+        <button type="button" class="nav-btn" id="btnOpenGuide">La guía psicológica</button>
+      </div>
+      </nav>
+    <!-- ======================================================================
+         1. PANTALLA DE INICIO (PORTADA MONUMENTAL CENTRADA)
+         ====================================================================== -->
+    <section id="viewIntro" class="view-panel is-active" aria-labelledby="mainTitle">
+      <div class="hero-stage">
+        <!-- Ilustración vectorial minimalista de laboratorio cognitivo (3 procesos) -->
+        <svg class="hero-orbit" viewBox="0 0 340 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <line x1="68" y1="48" x2="272" y2="48" stroke="#DCD7CC" stroke-width="1.5" stroke-dasharray="4 4" />
+          <!-- Nodo 1: Percepción (Ojo) -->
+          <circle cx="68" cy="48" r="28" fill="#FFFFFF" stroke="#14171A" stroke-width="1.5" />
+          <path d="M52 48C56.5 40.5 62 37.5 68 37.5C74 37.5 79.5 40.5 84 48C79.5 55.5 74 58.5 68 58.5C62 58.5 56.5 55.5 52 48Z" stroke="#1B4DFF" stroke-width="1.8" />
+          <circle cx="68" cy="48" r="4.5" fill="#1B4DFF" />
+          <!-- Nodo 2: Emoción (Pulso) -->
+          <circle cx="170" cy="48" r="28" fill="#FFFFFF" stroke="#14171A" stroke-width="1.5" />
+          <path d="M153 48H160L164.5 38L170 58L175 43L178.5 48H187" stroke="#C93B2B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          <!-- Nodo 3: Pensamiento (Conexión lógica) -->
+          <circle cx="272" cy="48" r="28" fill="#FFFFFF" stroke="#14171A" stroke-width="1.5" />
+          <circle cx="264" cy="43" r="3.5" fill="#12805C" />
+          <circle cx="280" cy="43" r="3.5" fill="#12805C" />
+          <circle cx="272" cy="56" r="3.5" fill="#12805C" />
+          <path d="M264 43L280 43L272 56Z" stroke="#12805C" stroke-width="1.6" />
+        </svg>
+
+        <h2 id="mainTitle" class="hero-title">¿Qué Ves, Qué Sientes, Qué Decides?</h2>
+        <p class="hero-objective">
+          Comprobar de forma lúdica cómo nuestros sentidos pueden engañarnos (percepción), cómo una sorpresa o presión cambia nuestro enfoque (emoción) y cómo la lógica resuelve el problema (pensamiento).
+        </p>
+
+        <div class="rules-box">
+          <h2 class="rules-heading">Reglas del juego</h2>
+          <ol class="rules-list">
+            <li>
+              <span class="rule-num tabular">1.</span>
+              <span>Tienes 3 retos rápidos (uno por cada proceso psicológico).</span>
+            </li>
+            <li>
+              <span class="rule-num tabular">2.</span>
+              <span>Mira la pista o lee el acertijo, elige tu respuesta en menos de 10 segundos y haz clic en "Descubrir resultado" para ver si caíste en la trampa mental o la superaste.</span>
+            </li>
+          </ol>
+        </div>
+
+        <div class="hero-cta-group">
+          <button type="button" class="btn-primary" id="btnStartGame">
+            <span>Comenzar el experimento</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+          <button type="button" class="btn-secondary" id="btnHeroGuide">Leer guía académica</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         2. ESCENARIO INTERACTIVO DE LOS 3 RETOS
+         ====================================================================== -->
+    <section id="viewChallenge" class="view-panel">
+      <article class="challenge-card" id="challengeCard">
+        <!-- Barra superior del reto: progreso + reloj de 10s -->
+        <div class="challenge-header">
+          <div class="step-tracker" aria-label="Progreso de retos">
+            <span class="step-dot" id="dot0"></span>
+            <span class="step-dot" id="dot1"></span>
+            <span class="step-dot" id="dot2"></span>
+            <span class="step-label tabular" id="stepCounterText">Reto 1 de 3</span>
+          </div>
+
+          <div class="timer-box tabular" id="timerBox" role="timer">
+            <span id="timerLabel">Tiempo: 10.0s</span>
+            <div class="timer-bar-track" aria-hidden="true">
+              <div class="timer-bar-fill" id="timerBarFill"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contenido dinámico del reto actual -->
+        <h2 class="challenge-title" id="challengeTitle"></h2>
+        <p class="challenge-prompt" id="challengePrompt"></p>
+
+        <!-- Control segmentado exclusivo del Reto 1 -->
+        <div id="reto1ModeSwitch" class="segmented-control" role="tablist" aria-label="Modo visual del Reto 1" style="display: none;">
+          <button type="button" class="seg-btn is-selected" id="tabReadingMode" role="tab" aria-selected="true">
+            Lectura rápida (5s)
+          </button>
+          <button type="button" class="seg-btn" id="tabIllusionMode" role="tab" aria-selected="false">
+            Ilusión óptica clásica (Pato / Conejo y Copa / Rostros)
+          </button>
+        </div>
+
+        <!-- Área de estímulo (Frase, Ilusión SVG, Historia o Acertijo) -->
+        <div class="stimulus-stage" id="stimulusStage"></div>
+
+        <!-- Pregunta y opciones -->
+        <p class="question-prompt" id="questionPrompt"></p>
+        <div class="options-grid" id="optionsGrid" role="radiogroup"></div>
+
+        <!-- Botones de acción -->
+        <div class="challenge-actions">
+          <button type="button" class="btn-secondary" id="btnRetryChallenge">Reiniciar reto</button>
+          <button type="button" class="btn-primary" id="btnRevealResult" disabled>Descubrir resultado</button>
+        </div>
+
+        <!-- Desplegable de resultado al evaluar -->
+        <div id="resultDrawer" class="result-drawer" style="display: none;" aria-live="polite">
+          <h3 class="result-headline" id="resultHeadline"></h3>
+          <p class="result-explanation" id="resultExplanation"></p>
+          <button type="button" class="btn-primary" id="btnNextStep">Continuar</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ======================================================================
+         3. DIAGNÓSTICO FINAL Y GUÍA PSICOLÓGICA COMPLETA
+         ====================================================================== -->
+    <section id="viewReport" class="view-panel" aria-labelledby="reportMainHeading">
+      <!-- Bloque A: Resultados del jugador (visible tras jugar o con acceso rápido) -->
+      <div class="report-section" id="diagnosisBlock">
+        <h2 id="reportMainHeading" class="report-title">Diagnóstico de tu experimento cognitivo</h2>
+        <p class="report-lead" id="reportSummaryText">
+          Observa cómo actuaron tus filtros de percepción, emoción y pensamiento frente a cada trampa mental.
+        </p>
+
+        <div class="diagnosis-grid" id="diagnosisGrid"></div>
+
+        <div class="challenge-actions">
+          <button type="button" class="btn-primary" id="btnPlayAgain">Volver a jugar</button>
+          <button type="button" class="btn-secondary" id="btnBackToIntro">Volver a la portada</button>
+        </div>
+      </div>
+
+      <!-- Bloque B: Guía Académica Obligatoria Completa -->
+      <article class="report-section" id="academicGuideBlock">
+        <div class="editorial-block">
+          <h2 class="editorial-heading">Explicación argumentada de la interacción de procesos</h2>
+          <p class="editorial-text">
+            Este juego demuestra que los tres procesos trabajan como un engranaje continuo:
+          </p>
+
+          <!-- Diagrama SVG interactivo de los 3 engranajes conectados -->
+          <figure class="gears-figure">
+            <svg class="gears-svg" viewBox="0 0 520 185" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama de engranajes conectados: Percepción, Emoción y Pensamiento">
+              <!-- Líneas de transmisión -->
+              <path d="M145 92H205" stroke="#1B4DFF" stroke-width="2" stroke-dasharray="4 3" />
+              <path d="M315 92H375" stroke="#12805C" stroke-width="2" stroke-dasharray="4 3" />
+
+              <!-- Engranaje 1: Percepción -->
+              <g transform="translate(95, 82)">
+                <g class="gear-spin-cw">
+                  <circle cx="0" cy="0" r="40" fill="#FFFFFF" stroke="#1B4DFF" stroke-width="2" />
+                  <circle cx="0" cy="0" r="28" fill="none" stroke="#DCD7CC" stroke-width="1" />
+                  <path d="M0 -48V-40M0 40V48M-48 0H-40M40 0H48M-34 -34L-28 -28M28 28L34 34M34 -34L28 -28M-28 28L-34 34" stroke="#1B4DFF" stroke-width="4" stroke-linecap="round" />
+                </g>
+                <text x="0" y="4" text-anchor="middle" fill="#14171A" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">1. Percepción</text>
+              </g>
+              <text x="95" y="154" text-anchor="middle" fill="#4A5158" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Filtra e interpreta</text>
+
+              <!-- Engranaje 2: Emoción -->
+              <g transform="translate(260, 82)">
+                <g class="gear-spin-ccw">
+                  <circle cx="0" cy="0" r="40" fill="#FFFFFF" stroke="#C93B2B" stroke-width="2" />
+                  <circle cx="0" cy="0" r="28" fill="none" stroke="#DCD7CC" stroke-width="1" />
+                  <path d="M0 -48V-40M0 40V48M-48 0H-40M40 0H48M-34 -34L-28 -28M28 28L34 34M34 -34L28 -28M-28 28L-34 34" stroke="#C93B2B" stroke-width="4" stroke-linecap="round" />
+                </g>
+                <text x="0" y="4" text-anchor="middle" fill="#14171A" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">2. Emoción</text>
+              </g>
+              <text x="260" y="154" text-anchor="middle" fill="#4A5158" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Regula intensidad y ritmo</text>
+
+              <!-- Engranaje 3: Pensamiento -->
+              <g transform="translate(425, 82)">
+                <g class="gear-spin-cw">
+                  <circle cx="0" cy="0" r="40" fill="#FFFFFF" stroke="#12805C" stroke-width="2" />
+                  <circle cx="0" cy="0" r="28" fill="none" stroke="#DCD7CC" stroke-width="1" />
+                  <path d="M0 -48V-40M0 40V48M-48 0H-40M40 0H48M-34 -34L-28 -28M28 28L34 34M34 -34L28 -28M-28 28L-34 34" stroke="#12805C" stroke-width="4" stroke-linecap="round" />
+                </g>
+                <text x="0" y="4" text-anchor="middle" fill="#14171A" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="700">3. Pensamiento</text>
+              </g>
+              <text x="425" y="154" text-anchor="middle" fill="#4A5158" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Revisa, frena y resuelve</text>
+            </svg>
+            <figcaption class="gears-caption">
+              Interacción sistémica entre selección perceptiva, activación emocional y control lógico superior.
+            </figcaption>
+          </figure>
+
+          <ol class="process-ordered">
+            <li>
+              <strong>1.</strong>
+              <span>La percepción selecciona e interpreta los datos del entorno, aunque a veces filtre detalles por economía cognitiva (Ballesteros Jiménez, 2014).</span>
+            </li>
+            <li>
+              <strong>2.</strong>
+              <span>La emoción regula la velocidad y la intensidad con la que reaccionamos ante un reto; un exceso de urgencia puede llevarnos a respuestas impulsivas, mientras que un nivel óptimo mantiene el interés y la atención (Montalvo, 2025).</span>
+            </li>
+            <li>
+              <strong>3.</strong>
+              <span>El pensamiento superior actúa como el director de orquesta que frena el impulso emocional, revisa lo que percibimos y construye soluciones lógicas y creativas (Vigotsky, 2021; Jara, 2012).</span>
+            </li>
+          </ol>
+        </div>
+
+        <div class="editorial-block">
+          <h2 class="editorial-heading">Reflexión final</h2>
+          <p class="editorial-text">
+            En la vida diaria, nuestros errores y aciertos suelen nacer de cómo se combinan estos tres filtros: muchas veces reaccionamos emocionalmente ante algo que percibimos a medias antes de darle tiempo al pensamiento para analizarlo. En el ejercicio profesional de la psicología, comprender esta dinámica permite ayudar a las personas a cuestionar sus sesgos perceptivos, regular sus emociones y fortalecer su toma de decisiones.
+          </p>
+        </div>
+
+        <div class="editorial-block">
+          <h2 class="editorial-heading">Referencias bibliográficas</h2>
+          <ul class="references-list">
+            <li>Almansa Martínez, P. (2012). Qué es el pensamiento creativo. <em>Index de Enfermería, 21</em>(3), 165–168.</li>
+            <li>Ballesteros Jiménez, S. (2014). <em>Habilidades cognitivas básicas: formación y deterioro</em>. Universidad Nacional de Educación a Distancia (UNED).</li>
+            <li>Jara, V. (2012). Desarrollo del pensamiento y teorías cognitivas para enseñar a pensar y producir conocimientos. <em>Sophia, Colección de Filosofía de la Educación</em>, (12), 53–66.</li>
+            <li>Montalvo, J. (2025). Regulación emocional, estrés agudo y atención ejecutiva bajo presión temporal.</li>
+            <li>Vigotsky, L. S. (2021). <em>Pensamiento y lenguaje</em>. Ediciones culturales y académicas.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+  
+      <div id="toastNotice" class="toast-notice" role="status" aria-live="polite"></div>
+    </div>
+    <div id="view-after"></div>
+  </main>
 
   <aside class="aside"><div class="aside-box">
     <div class="aside-title">En esta página</div>
@@ -336,13 +1303,25 @@ const MIS_PAGINAS_WIKI = [
     "texto": "Para comprender la conducta humana desde una perspectiva integral, es necesario analizar las estructuras y funciones específicas de los tres procesos seleccionados:\n\n1. Percepción (Proceso Psicológico Básico)\n\nLa percepción es el proceso cognitivo encargado de organizar, interpretar y dotar de significado a los estímulos captados por los órganos sensoriales. A diferencia de la sensación —que corresponde al registro físico inicial de la información ambiental—, la percepción implica una construcción activa del cerebro en la que intervienen la atención, el reconocimiento de patrones y la experiencia previa del sujeto (Ballesteros Jiménez, 2014). En términos estructurales, involucra las vías sensoriales aferentes y las cortezas sensoriales primarias y de asociación (occipital, temporal y parietal), permitiendo transformar señales físicas en representaciones comprensibles del entorno (Montalvo, 2025).\n\n2. Emoción (Proceso Psicológico Activador)\n\nLa emoción se define como una reacción psicofisiológica, subjetiva y conductual de corta duración y alta intensidad, desencadenada por un estímulo que el organismo valora como significativo para su adaptación o supervivencia (Montalvo, 2025). Como proceso activador de la conducta, regula el nivel de alerta (arousal), prepara al cuerpo para la acción mediante el sistema nervioso autónomo y el sistema límbico (especialmente la amígdala y el hipotálamo), y orienta las prioridades del comportamiento humano frente a las demandas del medio.\n\n3. Pensamiento (Proceso Psicológico Superior)\n\nEl pensamiento constituye una actividad cognitiva compleja y exclusivamente humana que permite manipular representaciones mentales, abstraer propiedades de la realidad, formular conceptos, razonar lógicamente, emitir juicios y resolver problemas (López Ortega & Muñoz, 2017; Jara, 2012). Desde una perspectiva histórico-cultural, Vigotsky (2021) plantea que el pensamiento superior se desarrolla en estrecha relación con el lenguaje y la interacción social, apoyándose neurobiológicamente en la corteza prefrontal para planificar, autorregular la conducta y proyectar soluciones creativas ante situaciones novedosas (Almansa, 2012).",
     "resumen": "",
     "imagen": "https://imgsharehub.com/i/uqvh4s6e.webp",
-    "pieDeImagen": "Integración de los procesos psicoloógicos - Hecho con Canva",
+    "pieDeImagen": "Integración de los procesos psicológicos - Hecho con Canva",
     "youtube": "",
     "referencias": [
       "Ballesteros Jiménez (2014), Habilidades Cognitivas Básicas",
       "Montalvo (2025), Generalidades de los Procesos Psicológicos (UNAD)",
       "Vigotsky (2021), Pensamiento y Lenguaje"
     ]
+  },
+  {
+    "id": "juego-procesos",
+    "juego": true,
+    "titulo": "Desafío interactivo: ¿Qué Ves, Qué Sientes, Qué Decides?",
+    "materia": "Procesos Psicológicos",
+    "codigoMateria": "402537623",
+    "fecha": "2026-12-04",
+    "tipoEntrega": "Juego interactivo",
+    "palabrasClave": ["Percepción", "Emoción", "Pensamiento", "Juego"],
+    "texto": "Tres retos rápidos para experimentar cómo la percepción, la emoción y el pensamiento actúan en conjunto.",
+    "resumen": "Tres retos rápidos para experimentar cómo la percepción, la emoción y el pensamiento actúan en conjunto."
   },
 ];
 
@@ -395,7 +1374,7 @@ function renderMarkdown(text) {
   const lines = String(text || "").replace(/\r/g, "").split("\n").map(l => l.trim());
   const out = [], toc = []; let para = [], list = null, hc = 0;
   const flushP = () => { if (para.length) { out.push("<p>" + para.map(inline).join("<br>") + "</p>"); para = []; } };
-  const flushL = () => { if (list) { out.push(`<${list.t}>${list.items.map(i => "<li>" + inline(i) + "</li>").join("")}</${list.t}>`); list = null; } };
+  const flushL = () => { if (list) { out.push(`<${list.t}${list.start > 1 ? ` start="${list.start}"` : ""}>${list.items.map(i => "<li>" + inline(i) + "</li>").join("")}</${list.t}>`); list = null; } };
   for (const l of lines) {
     let m;
     if (!l) { flushP(); flushL(); continue; }
@@ -406,8 +1385,8 @@ function renderMarkdown(text) {
       out.push(`<h${lvl} id="${id}">${inline(m[2])}</h${lvl}>`);
     } else if ((m = l.match(/^[-*•]\s+(.+)$/))) {
       flushP(); if (!list || list.t !== "ul") { flushL(); list = { t: "ul", items: [] }; } list.items.push(m[1]);
-    } else if ((m = l.match(/^\d+[.)]\s+(.+)$/))) {
-      flushP(); if (!list || list.t !== "ol") { flushL(); list = { t: "ol", items: [] }; } list.items.push(m[1]);
+    } else if ((m = l.match(/^(\d+)[.)]\s+(.+)$/))) {
+      flushP(); if (!list || list.t !== "ol") { flushL(); list = { t: "ol", items: [], start: Number(m[1]) }; } list.items.push(m[2]);
     } else if ((m = l.match(/^>\s?(.+)$/))) {
       flushP(); flushL(); out.push(`<blockquote>${inline(m[1])}</blockquote>`);
     } else { flushL(); para.push(l); }
@@ -519,6 +1498,21 @@ function viewSearch() {
       <div class="rt">${hi(p.titulo, query)}</div>
       <div class="rs">${snippet(p.texto, query)}</div></button>`).join("") || '<p class="empty">No se encontraron coincidencias. Prueba con otra palabra clave.</p>'}`;
 }
+const isGame = p => p.juego === true && !p._user;
+function pagerHtml(p) {
+  const same = allPages().filter(x => x.materia === p.materia).sort((a, b) => (a.fecha || "").localeCompare(b.fecha || ""));
+  const i = same.findIndex(x => x.id === p.id);
+  const btn = (x, cls, lab) => x ? `<button class="${cls}" data-go="#/p/${encodeURIComponent(x.id)}"><small>${lab}</small>${esc(x.titulo)}</button>` : "<span></span>";
+  return (same[i - 1] || same[i + 1]) ? `<div class="pager">${btn(same[i - 1], "prev", "← Anterior en la materia")}${btn(same[i + 1], "next", "Siguiente en la materia →")}</div>` : "";
+}
+function viewGame(p) {
+  $("#side-toc").innerHTML = `<li><a href="#top" data-scroll="top">Juego interactivo</a></li>`;
+  return `<div class="crumbs" id="top">
+      <button data-go="#/">PsicoWiki</button><span>/</span>
+      <button data-go="#/materia/${encodeURIComponent(slug(p.materia))}">${esc(p.materia)}</button><span>/</span>
+      <span>Juego interactivo</span>
+    </div>`;
+}
 function viewPage(p) {
   const { html, toc } = renderMarkdown(p.texto);
   const vid = youtubeId(p.youtube);
@@ -563,7 +1557,7 @@ function viewPage(p) {
 
     <div class="body">${html}</div>
 
-    ${p.imagen ? `<figure class="media"><img src="${esc(p.imagen)}" alt="${esc(p.pieDeImagen || p.titulo)}" loading="lazy" data-hide-on-error>
+    ${p.imagen ? `<figure class="media"><a href="${esc(p.imagen)}" target="_blank" rel="noopener noreferrer" title="Abrir imagen en tamaño completo"><img src="${esc(p.imagen)}" alt="${esc(p.pieDeImagen || p.titulo)}" loading="lazy" data-hide-on-error></a>
       <figcaption class="caption"><span>${esc(p.pieDeImagen || "Recurso visual adjunto")}</span><span>Archivo gráfico</span></figcaption></figure>` : ""}
     ${vid ? `<div class="media"><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${vid}" title="${esc(p.titulo)}" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
       <div class="caption"><span>Exposición / Recurso audiovisual de YouTube</span><span>Video incrustado</span></div></div>` : ""}
@@ -583,13 +1577,13 @@ function viewPage(p) {
 
 /* ---------- Render principal ---------- */
 function render() {
-  const main = $("#main"), r = parseRoute(), pages = allPages();
-  let html = "", activeId = null, title = "PsicoWiki — Cuaderno Académico";
+  const main = $("#view"), r = parseRoute(), pages = allPages();
+  let html = "", after = "", activeId = null, gamePage = false, title = "PsicoWiki — Cuaderno Académico";
 
   if (query) html = viewSearch();
   else if (r.kind === "page") {
     const p = pages.find(x => x.id === r.id);
-    if (p) { html = viewPage(p); activeId = p.id; title = p.titulo + " — PsicoWiki"; }
+    if (p) { gamePage = isGame(p); html = gamePage ? viewGame(p) : viewPage(p); after = gamePage ? pagerHtml(p) : ""; activeId = p.id; title = p.titulo + " — PsicoWiki"; }
     else html = `<div id="top"><h1 style="font-family:var(--serif)">Página no encontrada</h1><p class="empty">Esta página no existe o fue eliminada. <button class="pill" data-go="#/">Volver al inicio</button></p></div>`;
   } else if (r.kind === "subject") {
     const ps = pages.filter(p => slug(p.materia) === r.id);
@@ -600,6 +1594,10 @@ function render() {
   } else html = viewHome();
 
   main.innerHTML = html;
+  $("#view-after").innerHTML = after;
+  $("#game-view").hidden = !gamePage;
+  if (gamePage) Juego.enter(); else Juego.leave();
+  $("#nav-game").classList.toggle("active", gamePage);
   document.title = title;
   renderTree(activeId);
   $$("img[data-hide-on-error]", main).forEach(img => img.addEventListener("error", () => img.closest(".media").remove()));
@@ -731,6 +1729,754 @@ $("#import-file").addEventListener("change", async e => {
   } catch { toast("El archivo no tiene un formato válido"); }
   e.target.value = "";
 });
+
+/* =====================================================================
+   JUEGO INTERACTIVO: ¿Qué ves, qué sientes, qué decides?
+   ===================================================================== */
+const Juego = (() => {
+    /* ==========================================================================
+       BANCO DE RETOS Y CONTENIDO ACADÉMICO EXACTO
+       ========================================================================== */
+    const CHALLENGES = [
+      {
+        id: 'percepcion',
+        processName: 'Percepción',
+        title: 'Reto 1: La Trampa Visual (Percepción)',
+        prompt: 'Lee esta frase una sola vez en 5 segundos y cuenta cuántas letras "F" hay en total:',
+        question: '¿Cuántas contaste?',
+        timerTotal: 10.0,
+        exposureSeconds: 5.0,
+        mode: 'perception',
+        options: [
+          { key: 'A', text: 'Opción A: 3 letras F.' },
+          { key: 'B', text: 'Opción B: 6 letras F.' },
+          { key: 'C', text: 'Opción C: 4 letras F.' }
+        ],
+        correctKey: 'B',
+        resultHeadline: '¡La respuesta correcta es B (hay 6 letras F)!',
+        resultExplanation:
+          '¿Por qué casi todos ven solo 3? Porque la percepción no lee letra por letra, sino que agrupa patrones familiares y omite palabras cortas y automáticas como "OF" (que aparece 3 veces). Esto demuestra que percibir es interpretar activamente, no tomar una foto exacta de la realidad (Ballesteros Jiménez, 2014).',
+        trapSummary: {
+          A: 'Tu percepción agrupó palabras familiares y omitió las "F" de "OF".',
+          C: 'Detectaste una "F" más que el conteo habitual de 3, pero aún se escaparon dos.'
+        },
+        passSummary: 'Superaste la economía cognitiva y detectaste las 6 letras "F".'
+      },
+      {
+        id: 'emocion',
+        processName: 'Emoción',
+        title: 'Reto 2: El Termómetro de Presión (Emoción)',
+        prompt: 'Imagina que estás en un concurso en vivo. Te quedan 5 segundos en el reloj, el público grita y te hacen esta pregunta:',
+        riddleText: 'Un granjero tiene 17 ovejas y se le mueren todas menos 9. ¿Cuántas ovejas le quedan vivas?',
+        question: '¡Responde rápido sin pensar mucho!',
+        timerTotal: 10.0,
+        urgentThreshold: 5.0,
+        mode: 'emotion',
+        options: [
+          { key: 'A', text: 'Opción A: 8 ovejas.' },
+          { key: 'B', text: 'Opción B: 9 ovejas.' },
+          { key: 'C', text: 'Opción C: 26 ovejas.' }
+        ],
+        correctKey: 'B',
+        resultHeadline: '¡La respuesta correcta es B (9 ovejas)!',
+        resultExplanation:
+          '¿Qué pasó si dijiste 8? La presión del tiempo y la urgencia activan una emoción de alerta (estrés agudo) que acelera la respuesta y nos empuja a restar automáticamente (17-9=8) sin detenernos a analizar. La emoción moviliza energía rápido, pero si no se regula, nubla la atención al detalle (Montalvo, 2025).',
+        trapSummary: {
+          A: 'La urgencia del reloj activó una resta automática (17 - 9 = 8).',
+          C: 'La urgencia te llevó a sumar (17 + 9 = 26) sin atender al enunciado.'
+        },
+        passSummary: 'Regulaste la presión temporal y leíste el enunciado literal.'
+      },
+      {
+        id: 'pensamiento',
+        processName: 'Pensamiento',
+        title: 'Reto 3: El Acertijo del Detective (Pensamiento)',
+        prompt: 'Ahora tómate tu tiempo, calma el impulso y usa la lógica pura:',
+        riddleText: 'Un hombre entra a un bar y le pide al cantinero un vaso de agua. El cantinero, en lugar de darle el agua, saca una pistola de juguete y le apunta. El hombre sonríe, le dice "Muchas gracias" y se va feliz.',
+        question: '¿Qué ocurrió realmente?',
+        timerTotal: 10.0,
+        mode: 'thought',
+        options: [
+          { key: 'A', text: 'Opción A: El hombre tenía hipo y el susto se lo quitó.' },
+          { key: 'B', text: 'Opción B: El cantinero estaba practicando para una obra de teatro.' },
+          { key: 'C', text: 'Opción C: El hombre se equivocó de puerta.' }
+        ],
+        correctKey: 'A',
+        resultHeadline: '¡La respuesta correcta es A (tenía hipo)!',
+        resultExplanation:
+          '¿Cómo lo resolviste? Aquí entró en acción el pensamiento superior. Para llegar a la respuesta tuviste que conectar dos pistas aparentemente absurdas (pedir agua + recibir un susto), descartar hipótesis ilógicas e inferir una causa oculta mediante el razonamiento y la creatividad (Almansa, 2012; Vigotsky, 2021).',
+        trapSummary: {
+          B: 'Faltó conectar ambas pistas (el agua y el susto) para inferir la causa oculta.',
+          C: 'Faltó conectar ambas pistas (el agua y el susto) para inferir la causa oculta.'
+        },
+        passSummary: 'Conectaste las pistas mediante razonamiento inferencial y creativo.'
+      }
+    ];
+
+    const TARGET_SENTENCE =
+      'FINISHED FILES ARE THE RESULT OF YEARS OF SCIENTIFIC STUDY COMBINED WITH THE EXPERIENCE OF YEARS.';
+
+    /* ==========================================================================
+       MOTOR DE AUDIO SINTETIZADO (WEB AUDIO API — SIN ARCHIVOS EXTERNOS)
+       ========================================================================== */
+    class SoundEngine {
+      constructor() {
+        this.enabled = true;
+        this.ctx = null;
+      }
+
+      ensureContext() {
+        if (!this.enabled) return null;
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) {
+            this.ctx = new AudioCtx();
+          }
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+        return this.ctx;
+      }
+
+      playTone(freq, duration, type = 'sine', gainValue = 0.06) {
+        const ctx = this.ensureContext();
+        if (!ctx) return;
+        try {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, ctx.currentTime);
+          gain.gain.setValueAtTime(gainValue, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + duration);
+        } catch (e) {
+          // Ignorar restricciones de reproducción automática si ocurren
+        }
+      }
+
+      tick(urgent = false) {
+        this.playTone(urgent ? 920 : 620, 0.055, urgent ? 'triangle' : 'sine', urgent ? 0.07 : 0.035);
+      }
+
+      selectOption() {
+        this.playTone(520, 0.08, 'sine', 0.05);
+      }
+
+      success() {
+        this.playTone(523.25, 0.14, 'triangle', 0.07);
+        setTimeout(() => this.playTone(659.25, 0.22, 'triangle', 0.07), 90);
+      }
+
+      trap() {
+        this.playTone(310, 0.16, 'sawtooth', 0.05);
+        setTimeout(() => this.playTone(245, 0.24, 'sawtooth', 0.05), 110);
+      }
+    }
+
+    const sound = new SoundEngine();
+
+    /* ==========================================================================
+       ESTADO GLOBAL DE LA APLICACIÓN
+       ========================================================================== */
+    const state = {
+      currentView: 'intro', // 'intro' | 'challenge' | 'report'
+      challengeIndex: 0,
+      selectedKey: null,
+      revealed: false,
+      timedOut: false,
+      remainingTime: 10.0,
+      exposureRemaining: 5.0,
+      exposureMasked: false,
+      reto1Tab: 'reading', // 'reading' | 'illusion'
+      inProgress: false, // hay un reto abierto que se puede retomar
+      answers: [null, null, null], // { key, isCorrect, timedOut }
+      timerInterval: null,
+      lastTickSecond: null
+    };
+
+    /* ==========================================================================
+       REFERENCIAS DOM
+       ========================================================================== */
+    const views = {
+      intro: document.getElementById('viewIntro'),
+      challenge: document.getElementById('viewChallenge'),
+      report: document.getElementById('viewReport')
+    };
+
+    const el = {
+      btnHomeBrand: document.getElementById('btnHomeBrand'),
+      btnToggleAudio: document.getElementById('btnToggleAudio'),
+      audioLabel: document.getElementById('audioLabel'),
+      audioWave1: document.getElementById('audioWave1'),
+      audioWave2: document.getElementById('audioWave2'),
+      btnOpenGuide: document.getElementById('btnOpenGuide'),
+      btnStartGame: document.getElementById('btnStartGame'),
+      btnHeroGuide: document.getElementById('btnHeroGuide'),
+
+      dots: [document.getElementById('dot0'), document.getElementById('dot1'), document.getElementById('dot2')],
+      stepCounterText: document.getElementById('stepCounterText'),
+      timerBox: document.getElementById('timerBox'),
+      timerLabel: document.getElementById('timerLabel'),
+      timerBarFill: document.getElementById('timerBarFill'),
+
+      challengeTitle: document.getElementById('challengeTitle'),
+      challengePrompt: document.getElementById('challengePrompt'),
+      reto1ModeSwitch: document.getElementById('reto1ModeSwitch'),
+      tabReadingMode: document.getElementById('tabReadingMode'),
+      tabIllusionMode: document.getElementById('tabIllusionMode'),
+      stimulusStage: document.getElementById('stimulusStage'),
+      questionPrompt: document.getElementById('questionPrompt'),
+      optionsGrid: document.getElementById('optionsGrid'),
+      btnRetryChallenge: document.getElementById('btnRetryChallenge'),
+      btnRevealResult: document.getElementById('btnRevealResult'),
+
+      resultDrawer: document.getElementById('resultDrawer'),
+      resultHeadline: document.getElementById('resultHeadline'),
+      resultExplanation: document.getElementById('resultExplanation'),
+      btnNextStep: document.getElementById('btnNextStep'),
+
+      diagnosisBlock: document.getElementById('diagnosisBlock'),
+      reportSummaryText: document.getElementById('reportSummaryText'),
+      diagnosisGrid: document.getElementById('diagnosisGrid'),
+      btnPlayAgain: document.getElementById('btnPlayAgain'),
+      btnBackToIntro: document.getElementById('btnBackToIntro'),
+      toastNotice: document.getElementById('toastNotice')
+    };
+
+    /* ==========================================================================
+       UTILIDADES DE NAVEGACIÓN Y NOTIFICACIÓN
+       ========================================================================== */
+    function showToast(message) {
+      el.toastNotice.textContent = message;
+      el.toastNotice.classList.add('is-visible');
+      clearTimeout(showToast._tid);
+      showToast._tid = setTimeout(() => {
+        el.toastNotice.classList.remove('is-visible');
+      }, 2600);
+    }
+
+    function stopTimers() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    function scrollToGame() {
+      const root = document.getElementById('game-view');
+      if (!root.hidden) root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function switchView(viewName, scrollToGuide = false) {
+      stopTimers();
+      state.currentView = viewName;
+
+      Object.entries(views).forEach(([key, section]) => {
+        section.classList.toggle('is-active', key === viewName);
+      });
+
+      el.btnOpenGuide.classList.toggle('active-link', viewName === 'report');
+
+      if (viewName === 'report') {
+        renderReportView();
+        if (scrollToGuide) {
+          const guideEl = document.getElementById('academicGuideBlock');
+          if (guideEl) {
+            setTimeout(() => guideEl.scrollIntoView({ behavior: 'smooth' }), 60);
+          }
+        } else {
+          scrollToGame();
+        }
+      } else {
+        scrollToGame();
+      }
+    }
+
+    /* ==========================================================================
+       RENDERIZADO DEL RETO ACTUAL Y TEMPORIZADOR DE 10 SEGUNDOS
+       ========================================================================== */
+    function startChallenge(index) {
+      stopTimers();
+      state.challengeIndex = index;
+      state.selectedKey = null;
+      state.revealed = false;
+      state.timedOut = false;
+      state.remainingTime = CHALLENGES[index].timerTotal;
+      state.exposureRemaining = 5.0;
+      state.exposureMasked = false;
+      state.reto1Tab = 'reading';
+      state.answers[index] = null; // reiniciar borra la respuesta anterior
+      state.inProgress = true;
+      state.lastTickSecond = Math.ceil(state.remainingTime);
+
+      el.resultDrawer.style.display = 'none';
+      switchView('challenge');
+      renderChallenge();
+      startTimerLoop();
+    }
+
+    function startTimerLoop() {
+      stopTimers();
+      const challenge = CHALLENGES[state.challengeIndex];
+      const stepMs = 100;
+      let last = performance.now();
+
+      state.timerInterval = setInterval(() => {
+        if (state.revealed) {
+          stopTimers();
+          return;
+        }
+
+        const now = performance.now();
+        const elapsed = (now - last) / 1000;
+        last = now;
+
+        // El reloj se pausa mientras se explora la ilusión óptica
+        if (challenge.id === 'percepcion' && state.reto1Tab === 'illusion') return;
+
+        state.remainingTime = Math.max(0, state.remainingTime - elapsed);
+
+        // Control de ventana de 5 segundos en Reto 1 (lectura rápida)
+        if (challenge.id === 'percepcion' && state.reto1Tab === 'reading' && !state.exposureMasked) {
+          state.exposureRemaining = Math.max(0, state.exposureRemaining - elapsed);
+          const expSpan = document.getElementById('exposureCountdown');
+          if (expSpan) {
+            expSpan.textContent = `${state.exposureRemaining.toFixed(1)}s`;
+          }
+          if (state.exposureRemaining <= 0) {
+            state.exposureMasked = true;
+            const sentenceEl = document.getElementById('targetSentenceEl');
+            const toggleVisBtn = document.getElementById('btnToggleSentence');
+            if (sentenceEl) sentenceEl.classList.add('is-masked');
+            if (toggleVisBtn) toggleVisBtn.textContent = 'Volver a mostrar frase (5s)';
+          }
+        }
+
+        // Sonido tic-tac por segundo en Reto 2 (urgencia) y últimos 3s en Retos 1 y 2
+        const wholeSec = Math.ceil(state.remainingTime);
+        if (wholeSec !== state.lastTickSecond && wholeSec > 0) {
+          state.lastTickSecond = wholeSec;
+          if (challenge.id === 'emocion') {
+            sound.tick(wholeSec <= 5);
+          } else if (challenge.id === 'percepcion' && wholeSec <= 3) {
+            sound.tick(false);
+          }
+        }
+
+        updateTimerUI();
+
+        if (state.remainingTime <= 0) {
+          stopTimers();
+          handleTimeExpired();
+        }
+      }, stepMs);
+    }
+
+    function updateTimerUI() {
+      const challenge = CHALLENGES[state.challengeIndex];
+      const pct = (state.remainingTime / challenge.timerTotal) * 100;
+
+      el.timerBox.classList.remove('is-urgent', 'is-calm');
+
+      if (challenge.id === 'pensamiento') {
+        el.timerBox.classList.add('is-calm');
+        el.timerLabel.textContent = state.revealed
+          ? 'Análisis completado'
+          : `Tiempo: ${state.remainingTime.toFixed(1)}s`;
+      } else if (challenge.id === 'emocion') {
+        if (state.remainingTime <= 5.0 || !state.revealed) {
+          el.timerBox.classList.add('is-urgent');
+        }
+        el.timerLabel.textContent = `Reloj concurso: ${state.remainingTime.toFixed(1)}s`;
+      } else {
+        if (state.remainingTime <= 3.0) {
+          el.timerBox.classList.add('is-urgent');
+        }
+        el.timerLabel.textContent = `Tiempo: ${state.remainingTime.toFixed(1)}s`;
+      }
+
+      el.timerBarFill.style.width = `${pct}%`;
+    }
+
+    function handleTimeExpired() {
+      if (state.revealed) return;
+      state.timedOut = true;
+      revealChallengeResult(true);
+    }
+
+    function renderChallenge() {
+      const idx = state.challengeIndex;
+      const challenge = CHALLENGES[idx];
+
+      // Actualizar indicadores de paso
+      el.stepCounterText.textContent = `Reto ${idx + 1} de 3`;
+      el.dots.forEach((dot, i) => {
+        dot.className = 'step-dot';
+        if (i === idx) {
+          dot.classList.add('is-current');
+        } else if (state.answers[i]) {
+          dot.classList.add(state.answers[i].isCorrect ? 'is-done-ok' : 'is-done-trap');
+        }
+      });
+
+      el.challengeTitle.textContent = challenge.title;
+      el.challengePrompt.textContent = challenge.prompt;
+      el.questionPrompt.textContent = challenge.question;
+
+      // Mostrar selector segmentado solo en Reto 1
+      if (challenge.id === 'percepcion') {
+        el.reto1ModeSwitch.style.display = 'inline-flex';
+        el.tabReadingMode.classList.toggle('is-selected', state.reto1Tab === 'reading');
+        el.tabIllusionMode.classList.toggle('is-selected', state.reto1Tab === 'illusion');
+        el.tabReadingMode.setAttribute('aria-selected', String(state.reto1Tab === 'reading'));
+        el.tabIllusionMode.setAttribute('aria-selected', String(state.reto1Tab === 'illusion'));
+      } else {
+        el.reto1ModeSwitch.style.display = 'none';
+      }
+
+      // Renderizar estímulo según el reto
+      renderStimulus(challenge);
+
+      // Renderizar opciones
+      el.optionsGrid.innerHTML = '';
+      challenge.options.forEach((opt) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-card';
+        btn.setAttribute('role', 'radio');
+        btn.setAttribute('aria-checked', String(state.selectedKey === opt.key));
+
+        if (state.selectedKey === opt.key) {
+          btn.classList.add('is-selected');
+        }
+
+        if (state.revealed) {
+          btn.disabled = true;
+          if (opt.key === challenge.correctKey) {
+            btn.classList.add('is-correct');
+          } else if (state.selectedKey === opt.key && opt.key !== challenge.correctKey) {
+            btn.classList.add('is-wrong');
+          }
+        }
+
+        btn.innerHTML = `
+          <span class="option-key">${opt.key}</span>
+          <span>${opt.text}</span>
+        `;
+
+        btn.addEventListener('click', () => {
+          if (state.revealed) return;
+          state.selectedKey = opt.key;
+          sound.selectOption();
+          [...el.optionsGrid.children].forEach((other) => {
+            const on = other === btn;
+            other.classList.toggle('is-selected', on);
+            other.setAttribute('aria-checked', String(on));
+          });
+          el.btnRevealResult.disabled = false;
+        });
+
+        el.optionsGrid.appendChild(btn);
+      });
+
+      // Estado del botón Descubrir resultado
+      el.btnRevealResult.disabled = !state.selectedKey && !state.revealed;
+      el.btnRevealResult.style.display = state.revealed ? 'none' : 'inline-flex';
+
+      // Ocultar o mostrar panel de resultado
+      if (!state.revealed) {
+        el.resultDrawer.style.display = 'none';
+      }
+
+      updateTimerUI();
+    }
+
+    function renderStimulus(challenge) {
+      el.stimulusStage.classList.remove('pressure-pulse');
+
+      if (challenge.id === 'percepcion') {
+        if (state.reto1Tab === 'reading') {
+          // Resaltar las 6 letras F cuando se revela el resultado
+          const formattedSentence = state.revealed
+            ? TARGET_SENTENCE.replace(/F/g, '<span class="f-highlight">F</span>')
+            : TARGET_SENTENCE;
+
+          const maskedClass = !state.revealed && state.exposureMasked ? 'is-masked' : '';
+          const btnText = state.exposureMasked
+            ? 'Volver a mostrar frase (5s)'
+            : 'Ocultar frase ahora';
+
+          el.stimulusStage.innerHTML = `
+            <p id="targetSentenceEl" class="stimulus-sentence ${maskedClass}">${formattedSentence}</p>
+            <div class="stimulus-toolbar">
+              <span class="tabular">Exposición visual: <strong id="exposureCountdown">${
+                state.revealed ? '6 letras F resaltadas' : state.exposureRemaining.toFixed(1) + 's'
+              }</strong></span>
+              ${
+                state.revealed
+                  ? '<span>Observa las 3 letras F ocultas en la palabra "OF".</span>'
+                  : `<button type="button" class="nav-btn" id="btnToggleSentence">${btnText}</button>`
+              }
+            </div>
+          `;
+
+          const toggleBtn = document.getElementById('btnToggleSentence');
+          if (toggleBtn) {
+            toggleBtn.addEventListener('click', () => {
+              if (state.exposureMasked) {
+                state.exposureMasked = false;
+                state.exposureRemaining = 5.0;
+              } else {
+                state.exposureMasked = true;
+                state.exposureRemaining = 0;
+              }
+              renderStimulus(challenge);
+            });
+          }
+        } else {
+          // Ilusión óptica clásica interactiva en SVG (Pato/Conejo y Copa/Dos Rostros)
+          el.stimulusStage.innerHTML = `
+            <div class="illusion-lab">
+              <div class="illusion-card">
+                <svg viewBox="0 0 220 140" width="100%" height="125" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilusión óptica ambigua de Pato o Conejo">
+                  <!-- Cabeza ambigua Pato (mira izquierda) / Conejo (mira derecha) -->
+                  <path d="M42 54C26 52 18 57 18 62C18 67 27 70 44 68C51 77 58 84 72 88C84 91 96 104 94 118H146C145 102 156 91 162 78C168 65 164 46 150 38C136 30 116 34 104 42C89 40 62 47 42 54Z" fill="#F7F5F0" stroke="#14171A" stroke-width="2.2" stroke-linejoin="round"/>
+                  <circle cx="116" cy="58" r="5" fill="#14171A"/>
+                  <circle cx="117.5" cy="56.5" r="1.5" fill="#FFFFFF"/>
+                  <path d="M158 64C162 66 162 71 157 73" stroke="#1B4DFF" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M22 61H44" stroke="#1B4DFF" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+                <p class="illusion-caption"><strong>Pato o Conejo:</strong> Mira a la izquierda para ver un pico; mira a la derecha para ver orejas largas.</p>
+              </div>
+
+              <div class="illusion-card">
+                <svg viewBox="0 0 220 140" width="100%" height="125" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilusión óptica de la Copa de Rubin y dos rostros de perfil">
+                  <!-- Fondo dos rostros oscuros -->
+                  <rect x="30" y="14" width="160" height="112" rx="8" fill="#14171A"/>
+                  <!-- Copa central clara -->
+                  <path d="M68 14H152C146 30 136 42 134 52C132 60 142 63 142 69C142 74 134 76 135 81C136 85 141 87 139 92C137 97 122 99 118 108C116 114 134 120 148 126H72C86 120 104 114 102 108C98 99 83 97 81 92C79 87 84 85 85 81C86 76 78 74 78 69C78 63 88 60 86 52C84 42 74 30 68 14Z" fill="#F7F5F0"/>
+                </svg>
+                <p class="illusion-caption"><strong>Copa o Dos Rostros:</strong> Tu cerebro alterna figura y fondo sin que cambie un solo trazo.</p>
+              </div>
+            </div>
+            <div class="stimulus-toolbar">
+              <span>Estas ilusiones muestran cómo el cerebro interpreta datos ambiguos. El reloj está en pausa: vuelve a "Lectura rápida (5s)" para responder el reto.</span>
+            </div>
+          `;
+        }
+      } else if (challenge.id === 'emocion') {
+        if (!state.revealed) {
+          el.stimulusStage.classList.add('pressure-pulse');
+        }
+        el.stimulusStage.innerHTML = `
+          <p class="riddle-quote">${challenge.riddleText}</p>
+        `;
+      } else {
+        el.stimulusStage.innerHTML = `
+          <p class="riddle-quote">${challenge.riddleText}</p>
+        `;
+      }
+    }
+
+    function revealChallengeResult(fromTimeout = false) {
+      if (state.revealed) return;
+      stopTimers();
+
+      const idx = state.challengeIndex;
+      const challenge = CHALLENGES[idx];
+      state.revealed = true;
+
+      if (idx === 0) {
+        state.reto1Tab = 'reading';
+        state.exposureMasked = false;
+      }
+
+      const isCorrect = !fromTimeout && state.selectedKey === challenge.correctKey;
+
+      state.answers[idx] = {
+        key: state.selectedKey,
+        isCorrect,
+        timedOut: fromTimeout
+      };
+
+      if (isCorrect) {
+        sound.success();
+      } else {
+        sound.trap();
+      }
+
+      renderChallenge();
+
+      // Configurar panel desplegable de resultado
+      el.resultDrawer.style.display = 'block';
+      el.resultDrawer.className = `result-drawer ${isCorrect ? 'state-success' : 'state-trap'}`;
+
+      const prefix = fromTimeout
+        ? 'Se agotaron los 10 segundos. '
+        : isCorrect
+        ? '¡Superaste la trampa mental! '
+        : 'Caíste en la trampa mental. ';
+
+      el.resultHeadline.textContent = `${prefix}${challenge.resultHeadline}`;
+      el.resultExplanation.textContent = challenge.resultExplanation;
+      el.btnNextStep.textContent = idx < CHALLENGES.length - 1 ? `Continuar al Reto ${idx + 2}` : 'Ver diagnóstico y guía completa';
+    }
+
+    /* ==========================================================================
+       RENDERIZADO DEL DIAGNÓSTICO FINAL Y GUÍA PSICOLÓGICA
+       ========================================================================== */
+    function renderReportView() {
+      const completedCount = state.answers.filter(Boolean).length;
+      const correctCount = state.answers.filter((a) => a && a.isCorrect).length;
+
+      if (completedCount === 0) {
+        el.reportSummaryText.textContent =
+          'Aún no has completado los 3 retos interactivos. Puedes iniciar el experimento en cualquier momento o consultar directamente la guía teórica a continuación.';
+      } else {
+        el.reportSummaryText.textContent = `Superaste ${correctCount} de 3 trampas mentales. Observa cómo actuaron tu percepción, emoción y pensamiento en cada etapa:`;
+      }
+
+      el.btnPlayAgain.textContent = state.inProgress
+        ? 'Continuar el reto'
+        : completedCount ? 'Volver a jugar' : 'Comenzar el experimento';
+
+      el.diagnosisGrid.innerHTML = '';
+      CHALLENGES.forEach((ch, idx) => {
+        const ans = state.answers[idx];
+        const card = document.createElement('div');
+        card.className = 'diagnosis-item';
+
+        if (!ans) {
+          card.innerHTML = `
+            <h3 class="diagnosis-process">${idx + 1}. ${ch.processName}</h3>
+            <p class="diagnosis-status">Pendiente de evaluar</p>
+            <p class="diagnosis-detail">Completa el Reto ${idx + 1} para observar tu respuesta frente a este proceso.</p>
+          `;
+        } else {
+          card.classList.add(ans.isCorrect ? 'is-passed' : 'is-trapped');
+          const statusLabel = ans.isCorrect
+            ? 'Trampa superada'
+            : ans.timedOut
+            ? 'Tiempo agotado (10s)'
+            : `Sesgo activado (elegiste Opción ${ans.key})`;
+
+          card.innerHTML = `
+            <h3 class="diagnosis-process">${idx + 1}. ${ch.processName}</h3>
+            <p class="diagnosis-status ${ans.isCorrect ? 'ok' : 'trap'}">${statusLabel}</p>
+            <p class="diagnosis-detail">${ans.isCorrect ? ch.passSummary : ans.timedOut ? 'El tiempo se agotó antes de confirmar una respuesta.' : ch.trapSummary[ans.key]}</p>
+          `;
+        }
+
+        el.diagnosisGrid.appendChild(card);
+      });
+    }
+
+    /* ==========================================================================
+       EVENTOS DE INTERACCIÓN
+       ========================================================================== */
+    el.btnHomeBrand.addEventListener('click', () => switchView('intro'));
+
+    el.btnStartGame.addEventListener('click', () => {
+      sound.ensureContext();
+      state.answers = [null, null, null];
+      startChallenge(0);
+    });
+
+    function resumeChallenge() {
+      switchView('challenge');
+      if (!state.revealed) startTimerLoop();
+    }
+
+    el.btnPlayAgain.addEventListener('click', () => {
+      sound.ensureContext();
+      if (state.inProgress) {
+        resumeChallenge();
+        return;
+      }
+      state.answers = [null, null, null];
+      startChallenge(0);
+    });
+
+    el.btnBackToIntro.addEventListener('click', () => switchView('intro'));
+
+    el.btnOpenGuide.addEventListener('click', () => {
+      switchView('report', true);
+    });
+
+    el.btnHeroGuide.addEventListener('click', () => {
+      switchView('report', true);
+    });
+
+    el.btnToggleAudio.addEventListener('click', () => {
+      sound.enabled = !sound.enabled;
+      el.btnToggleAudio.setAttribute('aria-pressed', String(sound.enabled));
+      el.audioLabel.textContent = sound.enabled ? 'Sonido' : 'Silencio';
+      el.audioWave1.style.opacity = sound.enabled ? '1' : '0.2';
+      el.audioWave2.style.opacity = sound.enabled ? '1' : '0.2';
+      if (sound.enabled) {
+        sound.selectOption();
+        showToast('Efectos sonoros activados');
+      } else {
+        showToast('Sonido silenciado');
+      }
+    });
+
+    el.tabReadingMode.addEventListener('click', () => {
+      if (state.reto1Tab === 'reading') return;
+      state.reto1Tab = 'reading';
+      el.tabReadingMode.classList.add('is-selected');
+      el.tabReadingMode.setAttribute('aria-selected', 'true');
+      el.tabIllusionMode.classList.remove('is-selected');
+      el.tabIllusionMode.setAttribute('aria-selected', 'false');
+      renderStimulus(CHALLENGES[0]);
+    });
+
+    el.tabIllusionMode.addEventListener('click', () => {
+      if (state.reto1Tab === 'illusion') return;
+      state.reto1Tab = 'illusion';
+      el.tabIllusionMode.classList.add('is-selected');
+      el.tabIllusionMode.setAttribute('aria-selected', 'true');
+      el.tabReadingMode.classList.remove('is-selected');
+      el.tabReadingMode.setAttribute('aria-selected', 'false');
+      renderStimulus(CHALLENGES[0]);
+    });
+
+    el.btnRetryChallenge.addEventListener('click', () => {
+      startChallenge(state.challengeIndex);
+      showToast('Reto reiniciado (10.0s)');
+    });
+
+    el.btnRevealResult.addEventListener('click', () => {
+      if (!state.selectedKey) {
+        showToast('Elige una opción antes de descubrir el resultado.');
+        return;
+      }
+      revealChallengeResult(false);
+    });
+
+    el.btnNextStep.addEventListener('click', () => {
+      if (state.challengeIndex < CHALLENGES.length - 1) {
+        startChallenge(state.challengeIndex + 1);
+      } else {
+        state.inProgress = false;
+        switchView('report', false);
+      }
+    });
+  
+    /* ---------- Conexión con la wiki ---------- */
+    return {
+      // Al salir de la página del juego se detiene el reloj
+      leave: stopTimers,
+      // Al volver, se reanuda el reto que estaba abierto
+      enter() {
+        if (state.currentView === 'challenge' && !state.revealed && !state.timerInterval) startTimerLoop();
+      }
+    };
+})();
 
 /* ---------- Inicio ---------- */
 $("#student-name").textContent = CONFIG.estudiante;
